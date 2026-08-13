@@ -28,272 +28,340 @@
     <meta name="twitter:description" content="Familieverksted p&aring; Lyngstad siden 1988.">
     <meta name="twitter:image" content="https://bollimotor.no/images/bollimotor-logo.png">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 
-    <!-- Temasystem: bruk lagret tema før første maling -->
-    <script src="theme.js"></script>
-    <link rel="stylesheet" href="theme.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        midnight: '#0B1120',
-                        'midnight-light': '#0f172a',
-                        blue: {
-                            100: 'rgb(var(--brand-100) / <alpha-value>)',
-                            400: 'rgb(var(--brand-400) / <alpha-value>)',
-                            500: 'rgb(var(--brand-500) / <alpha-value>)',
-                            600: 'rgb(var(--brand-600) / <alpha-value>)',
-                            700: 'rgb(var(--brand-700) / <alpha-value>)',
-                        },
-                    },
-                    fontFamily: {
-                        display: ['Oswald', 'sans-serif'],
-                        body: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
     <style>
-        * { font-family: 'Inter', sans-serif; }
-        h1, h2, h3, h4, .font-display { font-family: 'Oswald', sans-serif; }
-        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-        .logo-text {
-            font-family: 'Alfa Slab One', serif;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            line-height: 1;
-            /* Flytende: skalerer proporsjonalt med skjermbredden */
-            font-size: clamp(1.4rem, 1.1rem + 0.85vw, 2rem);
-        }
-        .btn-glow { position: relative; overflow: hidden; transition: all 0.3s ease; }
-        .mobile-nav { transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-        .mobile-nav.open { transform: translateX(0); }
-        .gallery-item img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-        .gallery-item:hover img { transform: scale(1.08); }
-        .gallery-item { transition: box-shadow 0.4s ease; }
-        .gallery-item:hover { box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15); }
-        .reveal {
-            opacity: 0; transform: translateY(40px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-        .reveal-delay-4 { transition-delay: 0.4s; }
-        .reveal-delay-5 { transition-delay: 0.5s; }
-        .footer-some .some-fb:hover { background-color: #1877F2 !important; }
-        .footer-some .some-ig:hover { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) !important; }
-        .footer-some a:hover i { color: white !important; }
-        @media (prefers-reduced-motion: reduce) {
-            .reveal { transition: none; opacity: 1; transform: none; }
-        }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: #fbfaf7; color: #16181c; font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+        a { color: #163a63; }
+        a:hover { color: #0f2a4a; }
+        ::selection { background: #dbe4f0; }
+        [data-galleri]::-webkit-scrollbar { display: none; }
+
+        /* Toppmeny */
+        .topbar { position: sticky; top: 0; z-index: 50; background: rgba(251,250,247,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e7e5df; }
+        .topbar-inner { max-width: min(1720px, 94vw); margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .logo-link { text-decoration: none; color: #16181c; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .navlink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #16181c; text-decoration: none; font-weight: 500; font-size: 15px; }
+        .navlink:hover { color: #163a63; }
+        .navlink-aktiv { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #163a63; text-decoration: none; font-weight: 600; font-size: 15px; }
+        .ikonknapp { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #16181c; text-decoration: none; transition: color 0.2s ease; }
+        .ikonknapp:hover { color: #163a63; }
+        .burger { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; cursor: pointer; color: #16181c; background: none; border: 0; padding: 0; transition: color 0.2s ease; }
+        .burger:hover { color: #163a63; }
+
+        /* Mobilmeny */
+        .meny-bakteppe { position: fixed; inset: 60px 0 0 0; background: rgba(12,14,16,0.35); z-index: 48; }
+        .mobilmeny { position: fixed; top: 60px; left: 0; right: 0; background: #fbfaf7; border-bottom: 1px solid #e7e5df; z-index: 49; box-shadow: 0 16px 40px rgba(12,14,16,0.12); }
+        .mobilmeny-inner { max-width: min(1720px, 94vw); margin: 0 auto; padding: 8px 20px 16px; display: flex; flex-direction: column; }
+        .mobilmeny a { display: flex; align-items: center; min-height: 52px; padding: 0 4px; color: #16181c; text-decoration: none; font-weight: 600; font-size: 18px; border-bottom: 1px solid #e7e5df; }
+        .mobilmeny a:last-child { border-bottom: 0; }
+        .mobilmeny a:hover { color: #163a63; }
+        .mobilmeny a.aktiv { color: #163a63; }
+
+        /* Knapper */
+        .btn-lys { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 26px; border-radius: 999px; background: #f4f3ef; color: #16181c; text-decoration: none; font-weight: 500; font-size: 15px; transition: background-color 0.2s ease; }
+        .btn-lys:hover { background: #ffffff; color: #16181c; }
+        .btn-footer-tel { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid #4a4e55; color: #f4f3ef; text-decoration: none; font-weight: 500; font-size: 15px; transition: border-color 0.2s ease; }
+        .btn-footer-tel:hover { border-color: #f4f3ef; color: #f4f3ef; }
+
+        .kicker { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #163a63; }
+
+        @media (min-width: 820px) { [data-mobile-only] { display: none !important; } }
+        @media (max-width: 819.98px) { [data-desktop-only] { display: none !important; } }
     </style>
 </head>
-<body class="text-midnight antialiased">
+<body>
 
-    <!-- Header -->
-    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 shadow-sm">
-        <div class="w-full px-6 lg:px-8 xl:px-16 2xl:px-24">
-            <div class="flex items-center justify-between h-20">
-                <a href="/" class="group">
-                    <span class="logo-text">Bolli</span><span class="logo-text logo-accent" style="font-weight:400;margin-left:0.2em;">Motor</span>
-                </a>
-                <nav class="hidden lg:flex items-center gap-8">
-                    <a href="/#services" class="text-slate-500 hover:text-slate-900 text-sm font-medium tracking-wide uppercase transition-colors">Tjenester</a>
-                    <a href="om-oss.html" class="text-slate-900 text-sm font-medium tracking-wide uppercase transition-colors">Om Oss</a>
-                    <a href="/#testimonials" class="text-slate-500 hover:text-slate-900 text-sm font-medium tracking-wide uppercase transition-colors">Omtaler</a>
-                    <a href="/#contact" class="text-slate-500 hover:text-slate-900 text-sm font-medium tracking-wide uppercase transition-colors">Kontakt</a>
-                    <a href="/min-garasje" class="btn-glow inline-flex items-center gap-1.5 bg-transparent text-blue-600 border border-blue-600 font-semibold text-xs px-4 py-2 rounded-lg uppercase tracking-wide hover:bg-blue-600 hover:text-white transition-colors"><i class="fa-solid fa-right-to-bracket text-[11px]"></i> Min Garasje</a>
-                </nav>
-                <button id="menuBtn" class="lg:hidden text-2xl text-slate-900" aria-label="&Aring;pne meny">
-                    <i class="fa-solid fa-bars"></i>
+    <!-- ============ TOPPMENY ============ -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div style="display: flex; align-items: center; gap: 6px; min-width: 0">
+                <button data-mobile-only="1" class="burger" id="menyBtn" aria-label="Meny" aria-expanded="false">
+                    <svg id="burgerIkon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                    <svg id="lukkIkon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display: none"><path d="M6 6l12 12M18 6L6 18"></path></svg>
                 </button>
+                <a href="index.html" class="logo-link">Bolli Motor AS</a>
             </div>
+            <nav data-desktop-only="1" style="display: flex; align-items: center; justify-content: center; gap: 4px; flex: 1">
+                <a href="index.html#tjenester" class="navlink">Tjenester</a>
+                <a href="om-oss.html" class="navlink-aktiv">Om oss</a>
+                <a href="index.html#omtaler" class="navlink">Omtaler</a>
+                <a href="index.html#kontakt" class="navlink">Kontakt</a>
+            </nav>
+            <nav style="display: flex; align-items: center; gap: 8px; flex-shrink: 0">
+                <a href="tel:+4771295872" class="ikonknapp" aria-label="Ring oss" title="Ring 712 95 872">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>
+                </a>
+                <a href="/min-garasje" target="_blank" rel="noopener" class="ikonknapp" aria-label="Min Garasje" title="Min Garasje">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.5-3.3 4.3-5 7.5-5s6 1.7 7.5 5"></path></svg>
+                </a>
+            </nav>
         </div>
     </header>
 
-    <!-- Mobile Nav -->
-    <div id="mobileNav" class="mobile-nav fixed inset-0 z-[60] bg-slate-900 flex flex-col justify-center items-start gap-8 px-12">
-        <button id="closeMenuBtn" class="absolute top-6 right-6 text-white text-3xl" aria-label="Lukk meny"><i class="fa-solid fa-xmark"></i></button>
-        <a href="/#services" class="mobile-link font-display text-white text-3xl uppercase tracking-widest transition-colors">Tjenester</a>
-        <a href="om-oss.html" class="mobile-link font-display text-white text-3xl uppercase tracking-widest transition-colors">Om Oss</a>
-        <a href="/#testimonials" class="mobile-link font-display text-white text-3xl uppercase tracking-widest transition-colors">Omtaler</a>
-        <a href="/#contact" class="mobile-link font-display text-white text-3xl uppercase tracking-widest transition-colors">Kontakt</a>
-        <a href="/min-garasje" class="mobile-link mt-4 btn-glow inline-flex items-center gap-2 bg-transparent text-white border-2 border-blue-500 font-bold text-lg px-10 py-4 rounded-xl uppercase tracking-wider hover:bg-blue-600"><i class="fa-solid fa-right-to-bracket"></i> Min Garasje</a>
-        <div class="flex gap-6 mt-8">
-            <a href="https://www.facebook.com/profile.php?id=100054575164415" target="_blank" rel="noopener" class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: #1877F2;" aria-label="Facebook">
-                <i class="fa-brands fa-facebook-f text-white text-lg"></i>
-            </a>
-            <a href="https://www.instagram.com/knut.bolli/" target="_blank" rel="noopener" class="w-12 h-12 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);" aria-label="Instagram">
-                <i class="fa-brands fa-instagram text-white text-lg"></i>
-            </a>
+    <!-- Mobilmeny -->
+    <div id="menyBakteppe" class="meny-bakteppe" style="display: none"></div>
+    <nav id="mobilMeny" class="mobilmeny" style="display: none">
+        <div class="mobilmeny-inner">
+            <a href="index.html#tjenester">Tjenester</a>
+            <a href="om-oss.html" class="aktiv">Om oss</a>
+            <a href="index.html#omtaler">Omtaler</a>
+            <a href="index.html#kontakt">Kontakt</a>
         </div>
-    </div>
+    </nav>
 
-    <!-- ============ HISTORIE ============ -->
-    <section class="pt-32 pb-20 lg:pt-36 lg:pb-28 bg-white">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
-                <div class="reveal">
-                    <span class="text-blue-500 text-sm tracking-[0.3em] uppercase font-medium">V&aring;r Historie</span>
-                    <h1 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold uppercase mt-3 mb-6 leading-[0.95] text-slate-900">
-                        Familieverksted<br>
-                        <span class="text-blue-600">siden 1988.</span>
-                    </h1>
-                    <div class="rule-accent mb-8"></div>
-                    <p class="text-slate-600 text-lg leading-relaxed mb-6">
-                        Bolli Motor ble grunnlagt i 1988 av Knut Egil Bolli p&aring; Lyngstad i tidligere Eide kommune, som etter kommunesammensl&aring;ing n&aring; er en del av Hustadvika kommune.
-                    </p>
-                    <p class="text-slate-500 leading-relaxed mb-6">
-                        Bolli Motor AS er et lokalt verksted med r&oslash;tter i solid h&aring;ndverk og ekte lidenskap for mekanisk arbeid. Siden oppstarten som et enmannsfirma i 1988 har vi utviklet oss til &aring; bli en etablert bedrift med flere ansatte og bred kompetanse.
-                    </p>
-                    <p class="text-slate-500 leading-relaxed mb-6">
-                        Bolli Motor AS er i dag en familiebedrift hvor Knut Egil Bolli driver selskapet sammen med sine barn, Knut Asgeir Bolli og Marie Bolli, som sammen er med p&aring; videre utvikling av bedriften.
-                    </p>
-                    <p class="text-slate-500 leading-relaxed mb-8">
-                        Vi arbeider med alt av mekanisk arbeid p&aring; ulike typer kj&oslash;ret&oslash;y og maskiner. V&aring;r styrke ligger i erfaring, kvalitet og evnen til &aring; finne gode l&oslash;sninger for kundene v&aring;re. Hos oss m&oslash;ter du fagfolk som setter service, p&aring;litelighet og godt arbeid i sentrum.
-                    </p>
-                    <div class="flex gap-12">
-                        <div>
-                            <span class="font-display text-4xl font-bold text-blue-600">35+</span>
-                            <p class="text-slate-400 text-sm mt-1">&Aring;r Siden 1988</p>
-                        </div>
-                        <div>
-                            <span class="font-display text-4xl font-bold text-blue-600">5</span>
-                            <p class="text-slate-400 text-sm mt-1">Ansatte</p>
-                        </div>
-                        <div>
-                            <span class="font-display text-4xl font-bold text-blue-600">2. gen</span>
-                            <p class="text-slate-400 text-sm mt-1">Familiedrift</p>
-                        </div>
+    <!-- ============ OM OSS ============ -->
+    <section style="background: #fbfaf7">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(40px, 6vw, 72px) 24px clamp(56px, 8vw, 88px); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(32px, 5vw, 56px); align-items: start">
+            <div>
+                <p class="kicker">V&aring;r historie</p>
+                <h1 style="margin: 0 0 20px; font-size: clamp(34px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 700; max-width: 14ch; text-wrap: pretty">Familieverksted siden 1988.</h1>
+                <p style="margin: 0 0 20px; font-size: 18px; line-height: 1.6; color: #16181c; text-wrap: pretty">Bolli Motor ble grunnlagt i 1988 av Knut Egil Bolli p&aring; Lyngstad i tidligere Eide kommune, som etter kommunesammensl&aring;ing n&aring; er en del av Hustadvika kommune.</p>
+                <p style="margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: #454b54">Bolli Motor AS er et lokalt verksted med r&oslash;tter i solid h&aring;ndverk og ekte lidenskap for mekanisk arbeid. Siden oppstarten som et enmannsfirma i 1988 har vi utviklet oss til &aring; bli en etablert bedrift med flere ansatte og bred kompetanse.</p>
+                <p style="margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: #454b54">I dag er vi en familiebedrift hvor Knut Egil Bolli driver selskapet sammen med sine barn, Knut Asgeir Bolli og Marie Bolli, som sammen er med p&aring; videre utvikling av bedriften.</p>
+                <p style="margin: 0 0 28px; font-size: 17px; line-height: 1.65; color: #454b54">Vi arbeider med alt av mekanisk arbeid p&aring; ulike typer kj&oslash;ret&oslash;y og maskiner. V&aring;r styrke ligger i erfaring, kvalitet og evnen til &aring; finne gode l&oslash;sninger for kundene v&aring;re. Hos oss m&oslash;ter du fagfolk som setter service, p&aring;litelighet og godt arbeid i sentrum.</p>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; border-top: 1px solid #e7e5df; padding-top: 24px">
+                    <div>
+                        <p style="margin: 0 0 4px; font-size: clamp(26px, 4vw, 34px); font-weight: 700; letter-spacing: -0.02em; color: #163a63">35+</p>
+                        <p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5c6470">&Aring;r siden 1988</p>
+                    </div>
+                    <div>
+                        <p style="margin: 0 0 4px; font-size: clamp(26px, 4vw, 34px); font-weight: 700; letter-spacing: -0.02em; color: #163a63">5</p>
+                        <p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5c6470">Ansatte</p>
+                    </div>
+                    <div>
+                        <p style="margin: 0 0 4px; font-size: clamp(26px, 4vw, 34px); font-weight: 700; letter-spacing: -0.02em; color: #163a63">2. gen</p>
+                        <p style="margin: 0; font-size: 14px; line-height: 1.4; color: #5c6470">Familiedrift</p>
                     </div>
                 </div>
-                <div class="reveal reveal-delay-2 relative">
-                    <div class="rounded-xl overflow-hidden shadow-xl">
-                        <img src="images/knut-mechanic.png" alt="Knut Bolli jobber p&aring; Scania-motor" class="w-full h-[500px] object-cover">
-                    </div>
+            </div>
+            <div style="width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; background: #e7e5df">
+                <img src="images/knut-mechanic.png" alt="Knut Egil Bolli p&aring; verkstedet" style="display: block; width: 100%; height: 100%; object-fit: cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FRA HVERDAGEN ============ -->
+    <section style="background: #f4f3ef; border-top: 1px solid #e7e5df">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(64px, 9vw, 104px) 0 clamp(64px, 9vw, 104px) 24px">
+            <div style="max-width: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-right: 24px; margin-bottom: 32px">
+                <div>
+                    <p class="kicker">Inne p&aring; verkstedet</p>
+                    <h2 style="margin: 0; font-size: clamp(28px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700">Fra hverdagen</h2>
+                </div>
+            </div>
+            <div data-galleri="1" id="galleri" style="display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 56px; scrollbar-width: none; -ms-overflow-style: none">
+                <figure data-slide="1" style="flex: 0 0 clamp(210px, 27%, 310px); margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: #e7e5df; scroll-snap-align: start">
+                    <img src="images/mechanic-piston.jpg" alt="Mekaniker med stempel fra lastebilmotor" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+                </figure>
+                <figure data-slide="1" style="flex: 0 0 clamp(210px, 27%, 310px); margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: #e7e5df; scroll-snap-align: start">
+                    <img src="images/volvo-engine.jpg" alt="Volvo dieselmotor &mdash; kamaksel og ventiltog" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+                </figure>
+                <figure data-slide="1" style="flex: 0 0 clamp(210px, 27%, 310px); margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: #e7e5df; scroll-snap-align: start">
+                    <img src="images/truck-brakes.jpg" alt="Bremsejobb p&aring; lastebil" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+                </figure>
+                <figure data-slide="1" style="flex: 0 0 clamp(210px, 27%, 310px); margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: #e7e5df; scroll-snap-align: start">
+                    <img src="images/tractor-workshop.jpg" alt="John Deere traktor p&aring; EU-kontroll" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+                </figure>
+                <figure data-slide="1" style="flex: 0 0 clamp(210px, 27%, 310px); margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: #e7e5df; scroll-snap-align: start">
+                    <img src="images/welding.jpg" alt="Sveisejobb p&aring; byggeplass" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+                </figure>
+                <figure data-slide="1" style="flex: 0 0 clamp(210px, 27%, 310px); margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: #e7e5df; scroll-snap-align: start">
+                    <img src="images/truck-welding.jpg" alt="Sveising p&aring; lastebil" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+                </figure>
+            </div>
+            <div style="display: flex; justify-content: center; margin-top: 24px; padding-right: 24px">
+                <div id="prikkRad" style="position: relative; display: flex; align-items: center; height: 44px">
+                    <span data-pille="1" style="position: absolute; top: 50%; left: 0; width: 22px; height: 8px; border-radius: 999px; background: #163a63; transform: translate(0, -50%); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none"></span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ============ GALLERI ============ -->
-    <section class="py-20 lg:py-28 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <span class="text-blue-500 text-sm tracking-[0.3em] uppercase font-medium">Inne p&aring; Verkstedet</span>
-                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold uppercase mt-3 mb-4">Fra Hverdagen</h2>
-                <div class="rule-accent mx-auto"></div>
+    <!-- ============ BUNN-CTA OG FOOTER ============ -->
+    <section style="background: #16181c; color: #f4f3ef">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(56px, 8vw, 96px) 24px clamp(32px, 5vw, 48px)">
+            <h2 style="margin: 0 0 16px; font-size: clamp(32px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; max-width: 18ch; text-wrap: pretty">Moderne mekanikk. Gammeldagse verdier.</h2>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: clamp(48px, 7vw, 72px)">
+                <a href="/booking" target="_blank" rel="noopener" class="btn-lys">Book service</a>
+                <a href="tel:+4771295872" class="btn-footer-tel">712 95 872</a>
             </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6">
-                <div class="gallery-item reveal reveal-delay-1 rounded-xl overflow-hidden aspect-[4/3]">
-                    <img src="images/mechanic-piston.jpg" alt="Mekaniker med stempel fra lastebilmotor" class="w-full h-full object-cover">
-                </div>
-                <div class="gallery-item reveal reveal-delay-2 rounded-xl overflow-hidden aspect-[4/3]">
-                    <img src="images/volvo-engine.jpg" alt="Volvo dieselmotor &mdash; kamaksel og ventiltog" class="w-full h-full object-cover">
-                </div>
-                <div class="gallery-item reveal reveal-delay-3 rounded-xl overflow-hidden aspect-[4/3]">
-                    <img src="images/truck-brakes.jpg" alt="Bremsejobb p&aring; lastebil" class="w-full h-full object-cover">
-                </div>
-                <div class="gallery-item reveal reveal-delay-4 rounded-xl overflow-hidden aspect-[4/3]">
-                    <img src="images/tractor-workshop.jpg" alt="John Deere traktor p&aring; EU-kontroll" class="w-full h-full object-cover">
-                </div>
-                <div class="gallery-item reveal reveal-delay-5 rounded-xl overflow-hidden aspect-[4/3]">
-                    <img src="images/welding.jpg" alt="Sveisejobb p&aring; byggeplass" class="w-full h-full object-cover">
-                </div>
-                <div class="gallery-item reveal reveal-delay-1 rounded-xl overflow-hidden aspect-[4/3]">
-                    <img src="images/truck-welding.jpg" alt="Sveising p&aring; lastebil" class="w-full h-full object-cover">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ FOOTER ============ -->
-    <section class="footer-dark text-white">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
-            <div class="grid md:grid-cols-3 gap-12">
-                <!-- Kontakt -->
-                <div>
-                    <h3 class="font-display text-lg font-bold uppercase mb-4">Kontakt</h3>
-                    <div class="rule-accent-white mb-6"></div>
-                    <div class="space-y-3 text-white/50 text-sm">
-                        <p><i class="fa-solid fa-location-dot text-blue-400 w-5"></i> &Oslash;rjavikvegen 2, 6493 Lyngstad</p>
-                        <p><i class="fa-solid fa-phone text-blue-400 w-5"></i> <a href="tel:+4771295872" class="hover:text-white transition-colors">712 95 872</a> / <a href="tel:+4795729141" class="hover:text-white transition-colors">957 29 141</a></p>
-                        <p><i class="fa-solid fa-envelope text-blue-400 w-5"></i> <a href="mailto:Post@bollimotor.no" class="hover:text-white transition-colors">Post@bollimotor.no</a></p>
-                    </div>
-                </div>
-                <!-- Åpningstider -->
-                <div>
-                    <h3 class="font-display text-lg font-bold uppercase mb-4">&Aring;pningstider</h3>
-                    <div class="rule-accent-white mb-6"></div>
-                    <div class="text-white/50 text-sm space-y-2">
-                        <p>Mandag &ndash; Fredag: <span class="text-white/70">08:00 &ndash; 16:00</span></p>
-                        <p>L&oslash;rdag &ndash; S&oslash;ndag: <span class="text-white/70">Stengt</span></p>
-                    </div>
-                </div>
-                <!-- Navigasjon -->
-                <div>
-                    <h3 class="font-display text-lg font-bold uppercase mb-4">Sider</h3>
-                    <div class="rule-accent-white mb-6"></div>
-                    <nav class="flex flex-col gap-2 text-white/50 text-sm">
-                        <a href="/" class="hover:text-white transition-colors">Forside</a>
-                        <a href="/#services" class="hover:text-white transition-colors">Tjenester</a>
-                        <a href="/#testimonials" class="hover:text-white transition-colors">Omtaler</a>
-                        <a href="/#contact" class="hover:text-white transition-colors">Kontakt</a>
-                        <a href="/min-garasje" class="hover:text-white transition-colors">Min Garasje</a>
-                    </nav>
-                </div>
-            </div>
-        </div>
-        <!-- Footer bottom -->
-        <div class="border-t border-white/10">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-                <div>
-                    <span class="logo-text" style="font-size: 1rem; color:#fff; opacity: 0.55;">Bolli Motor</span>
-                </div>
-                <p class="text-white/30 text-sm">&copy; 2026 Bolli Motor. Alle rettigheter reservert.</p>
-                <div class="footer-some flex gap-4">
-                    <a href="https://www.facebook.com/profile.php?id=100054575164415" target="_blank" rel="noopener" class="some-fb w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center transition-all duration-300" aria-label="Facebook">
-                        <i class="fa-brands fa-facebook-f text-white/70 text-base"></i>
+            <div style="border-top: 1px solid #33363c; padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+                <p style="margin: 0; font-size: 14px; color: #8a8f98"><span style="font-weight: 700; color: #f4f3ef">Bolli Motor AS</span> &middot; &Oslash;rjavikvegen 2, 6493 Lyngstad</p>
+                <div style="display: flex; align-items: center; gap: 16px">
+                    <a href="https://www.facebook.com/profile.php?id=100054575164415" target="_blank" rel="noopener" aria-label="Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: #8a8f98; transition: color 0.2s ease" onmouseover="this.style.color='#f4f3ef'" onmouseout="this.style.color='#8a8f98'">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"></path></svg>
                     </a>
-                    <a href="https://www.instagram.com/knut.bolli/" target="_blank" rel="noopener" class="some-ig w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center transition-all duration-300" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram text-white/70 text-lg"></i>
+                    <a href="https://www.instagram.com/knut.bolli/" target="_blank" rel="noopener" aria-label="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: #8a8f98; transition: color 0.2s ease" onmouseover="this.style.color='#f4f3ef'" onmouseout="this.style.color='#8a8f98'">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none"></circle></svg>
                     </a>
+                    <p style="margin: 0; font-size: 14px; color: #8a8f98">&copy; <span id="aar">2026</span> Bolli Motor &middot; Laget av <a href="https://verkstedpakken.no" target="_blank" rel="noopener" style="color: #b9bdc4">Verkstedpakken</a></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ============ LYS / MØRK MODUS ============ -->
-    <div class="theme-dock" id="themeDock">
-        <button class="theme-dock-btn" id="darkToggle" aria-label="Bytt til m&oslash;rkt tema"><i class="fa-solid fa-moon"></i></button>
-    </div>
-
+    <!-- ============ SCRIPTS ============ -->
     <script>
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            header.classList.toggle('header-scrolled', window.scrollY > 50);
-        });
-        const menuBtn = document.getElementById('menuBtn');
-        const closeMenuBtn = document.getElementById('closeMenuBtn');
-        const mobileNav = document.getElementById('mobileNav');
-        menuBtn.addEventListener('click', () => mobileNav.classList.add('open'));
-        closeMenuBtn.addEventListener('click', () => mobileNav.classList.remove('open'));
-        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileNav.classList.remove('open')));
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        // Årstall
+        document.getElementById('aar').textContent = new Date().getFullYear();
+
+        // Mobilmeny
+        (function () {
+            const btn = document.getElementById('menyBtn');
+            const meny = document.getElementById('mobilMeny');
+            const bakteppe = document.getElementById('menyBakteppe');
+            const burger = document.getElementById('burgerIkon');
+            const lukk = document.getElementById('lukkIkon');
+            let apen = false;
+            const sett = (v) => {
+                apen = v;
+                meny.style.display = v ? 'block' : 'none';
+                bakteppe.style.display = v ? 'block' : 'none';
+                burger.style.display = v ? 'none' : 'block';
+                lukk.style.display = v ? 'block' : 'none';
+                btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+            };
+            btn.addEventListener('click', () => sett(!apen));
+            bakteppe.addEventListener('click', () => sett(false));
+        })();
+
+        // Galleri-karusell (uendelig, autoplay, prikk-navigasjon)
+        (function () {
+            const galleri = document.getElementById('galleri');
+            const prikkRad = document.getElementById('prikkRad');
+            const OFF = 56;
+            let antall = 0, pause = false, rafId, normT, pauseT, autoT;
+
+            // Bygg prikkene
+            const antallSlides = galleri.querySelectorAll('[data-slide]').length;
+            for (let i = 0; i < antallSlides; i++) {
+                const knapp = document.createElement('div');
+                knapp.setAttribute('role', 'button');
+                knapp.setAttribute('tabindex', '0');
+                knapp.setAttribute('aria-label', 'Gå til bilde ' + (i + 1));
+                knapp.style.cssText = 'display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 44px; cursor: pointer';
+                const prikk = document.createElement('span');
+                prikk.setAttribute('data-prikk', i);
+                prikk.style.cssText = 'display: block; width: 8px; height: 8px; border-radius: 999px; background: #d5d2ca';
+                knapp.appendChild(prikk);
+                knapp.addEventListener('click', () => tilIndeks(i));
+                prikkRad.appendChild(knapp);
+            }
+
+            function klon() {
+                if (galleri.dataset.klonet) return;
+                const kort = [...galleri.querySelectorAll('[data-slide]')];
+                antall = kort.length;
+                kort.forEach(k => {
+                    const c = k.cloneNode(true);
+                    c.setAttribute('aria-hidden', 'true');
+                    galleri.appendChild(c);
+                });
+                [...kort].reverse().forEach(k => {
+                    const c = k.cloneNode(true);
+                    c.setAttribute('aria-hidden', 'true');
+                    galleri.insertBefore(c, galleri.firstChild);
+                });
+                galleri.dataset.klonet = '1';
+                galleri.addEventListener('scroll', () => {
+                    prikker();
+                    clearTimeout(normT);
+                    normT = setTimeout(() => normaliser(), 140);
+                }, { passive: true });
+            }
+            function mal() {
+                const G = 16, P = 40, b = galleri.clientWidth;
+                const n = b >= 900 ? 3 : b >= 620 ? 2 : 1;
+                const kortBredde = Math.floor((b - 2 * P - (n + 1) * G) / n);
+                galleri.querySelectorAll('[data-slide]').forEach(k => { k.style.flex = '0 0 ' + kortBredde + 'px'; });
+            }
+            function sett() {
+                const kort = galleri.querySelector('[data-slide]');
+                if (!kort) return null;
+                const steg = kort.getBoundingClientRect().width + 16;
+                return { steg, bredde: steg * (antall || 6) };
+            }
+            function animer(mal_, ms) {
+                cancelAnimationFrame(rafId);
+                const fra = galleri.scrollLeft, delta = mal_ - fra, t0 = performance.now();
+                galleri.dataset.rullerer = '1';
+                galleri.style.scrollSnapType = 'none';
+                const steg = (n) => {
+                    const p = Math.min(1, (n - t0) / ms);
+                    const e = 1 - Math.pow(1 - p, 3);
+                    galleri.scrollLeft = fra + delta * e;
+                    if (p < 1) rafId = requestAnimationFrame(steg);
+                    else {
+                        galleri.dataset.rullerer = '0';
+                        normaliser();
+                        galleri.style.scrollSnapType = 'x mandatory';
+                        prikker();
+                    }
+                };
+                rafId = requestAnimationFrame(steg);
+            }
+            function start() {
+                const s = sett();
+                if (!s) return;
+                galleri.scrollLeft = s.bredde - OFF;
+                prikker();
+            }
+            function prikker() {
+                const s = sett();
+                if (!s) return;
+                const n = antall || 6;
+                const pille = prikkRad.querySelector('[data-pille]');
+                const dots = [...prikkRad.querySelectorAll('[data-prikk]')];
+                if (!pille || !dots.length) return;
+                const i = ((Math.round((galleri.scrollLeft + OFF) / s.steg) % n) + n) % n;
+                const d = dots[i];
+                const x = d.parentElement.offsetLeft + d.parentElement.offsetWidth / 2 - 11;
+                pille.style.transform = 'translate(' + x + 'px, -50%)';
+            }
+            function tilIndeks(i) {
+                const s = sett();
+                if (!s) return;
+                const n = antall || 6;
+                const na = ((Math.round((galleri.scrollLeft + OFF) / s.steg) % n) + n) % n;
+                let d = i - na;
+                if (d > n / 2) d -= n;
+                if (d < -n / 2) d += n;
+                if (d !== 0) flytt(d);
+            }
+            function normaliser() {
+                const s = sett();
+                if (!s || galleri.dataset.rullerer === '1') return;
+                const min = s.bredde - OFF;
+                if (galleri.scrollLeft >= min + s.bredde - 1) galleri.scrollLeft -= s.bredde;
+                else if (galleri.scrollLeft < min - 1) galleri.scrollLeft += s.bredde;
+            }
+            function flytt(dir, auto) {
+                const s = sett();
+                if (!s) return;
+                const i = Math.round((galleri.scrollLeft + OFF) / s.steg);
+                const mal_ = (i + dir) * s.steg - OFF;
+                animer(mal_, 520);
+                if (!auto) {
+                    pause = true;
+                    clearTimeout(pauseT);
+                    pauseT = setTimeout(() => { pause = false; }, 9000);
+                }
+            }
+
+            klon();
+            mal();
+            start();
+            window.addEventListener('resize', () => { mal(); start(); }, { passive: true });
+            autoT = setInterval(() => {
+                if (pause) return;
+                flytt(1, true);
+            }, 4000);
+        })();
     </script>
+
 </body>
 </html>

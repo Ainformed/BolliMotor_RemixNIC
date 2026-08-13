@@ -28,857 +28,508 @@
     <meta name="twitter:description" content="Familieverksted p&aring; Lyngstad siden 1988. Personbil, tungbil, anlegg og landbruk.">
     <meta name="twitter:image" content="https://bollimotor.no/images/bollimotor-logo.png">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 
-    <!-- Temasystem: bruk lagret tema før første maling -->
-    <script src="theme.js"></script>
-    <link rel="stylesheet" href="theme.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        midnight: '#0B1120',
-                        'midnight-light': '#0f172a',
-                        /* Merkefargen styres av CSS-variabler (se theme.css) */
-                        blue: {
-                            100: 'rgb(var(--brand-100) / <alpha-value>)',
-                            400: 'rgb(var(--brand-400) / <alpha-value>)',
-                            500: 'rgb(var(--brand-500) / <alpha-value>)',
-                            600: 'rgb(var(--brand-600) / <alpha-value>)',
-                            700: 'rgb(var(--brand-700) / <alpha-value>)',
-                        },
-                    },
-                    fontFamily: {
-                        display: ['Oswald', 'sans-serif'],
-                        body: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
     <style>
-        * { font-family: 'Inter', sans-serif; }
-        h1, h2, h3, h4, .font-display { font-family: 'Oswald', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: #fbfaf7; color: #16181c; font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+        a { color: #163a63; }
+        a:hover { color: #0f2a4a; }
+        ::selection { background: #dbe4f0; }
 
-        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        @keyframes pulsDot { 0% { box-shadow: 0 0 0 0 rgba(15,138,77,0.4); } 70% { box-shadow: 0 0 0 7px rgba(15,138,77,0); } 100% { box-shadow: 0 0 0 0 rgba(15,138,77,0); } }
 
-        /* Reveal animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-        .reveal-delay-4 { transition-delay: 0.4s; }
-        .reveal-delay-5 { transition-delay: 0.5s; }
+        /* Toppmeny */
+        .topbar { position: sticky; top: 0; z-index: 50; background: rgba(251,250,247,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e7e5df; }
+        .topbar-inner { max-width: min(1720px, 94vw); margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .logo-link { text-decoration: none; color: #16181c; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .navlink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #16181c; text-decoration: none; font-weight: 500; font-size: 15px; }
+        .navlink:hover { color: #163a63; }
+        .ikonknapp { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #16181c; text-decoration: none; transition: color 0.2s ease; }
+        .ikonknapp:hover { color: #163a63; }
+        .burger { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; cursor: pointer; color: #16181c; background: none; border: 0; padding: 0; transition: color 0.2s ease; }
+        .burger:hover { color: #163a63; }
 
-        /* Button hover glow (farge i theme.css) */
-        .btn-glow { position: relative; overflow: hidden; transition: all 0.3s ease; }
-        .btn-glow::before {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
-            opacity: 0; transition: opacity 0.3s ease;
-        }
-        .btn-glow:hover::before { opacity: 1; }
+        /* Mobilmeny */
+        .meny-bakteppe { position: fixed; inset: 60px 0 0 0; background: rgba(12,14,16,0.35); z-index: 48; }
+        .mobilmeny { position: fixed; top: 60px; left: 0; right: 0; background: #fbfaf7; border-bottom: 1px solid #e7e5df; z-index: 49; box-shadow: 0 16px 40px rgba(12,14,16,0.12); }
+        .mobilmeny-inner { max-width: min(1720px, 94vw); margin: 0 auto; padding: 8px 20px 16px; display: flex; flex-direction: column; }
+        .mobilmeny a { display: flex; align-items: center; min-height: 52px; padding: 0 4px; color: #16181c; text-decoration: none; font-weight: 600; font-size: 18px; border-bottom: 1px solid #e7e5df; }
+        .mobilmeny a:last-child { border-bottom: 0; }
+        .mobilmeny a:hover { color: #163a63; }
 
-        @media (hover: none) {
-            .ring-oss-btn:hover {
-                border-color: var(--border-strong) !important;
-                color: var(--text) !important;
-                box-shadow: none !important;
-                transform: none !important;
-            }
-            .ring-oss-btn:active {
-                border-color: rgb(var(--brand-600)) !important;
-                transform: scale(0.98) !important;
-                transition: all 0.1s ease !important;
-            }
-        }
+        /* Knapper */
+        .btn-dark { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 26px; border-radius: 999px; background: #16181c; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 15px; transition: background-color 0.2s ease; }
+        .btn-dark:hover { background: #33363c; color: #ffffff; }
+        .btn-omriss { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 26px; border-radius: 999px; border: 1px solid #d9d6cf; color: #16181c; text-decoration: none; font-weight: 500; font-size: 15px; transition: background-color 0.2s ease; }
+        .btn-omriss:hover { background: #f0efe9; color: #16181c; }
+        .btn-pille { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #efede7; color: #16181c; text-decoration: none; font-weight: 500; font-size: 14px; transition: background-color 0.2s ease; }
+        .btn-pille:hover { background: #e3e0d8; color: #16181c; }
+        .btn-lys { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 26px; border-radius: 999px; background: #f4f3ef; color: #16181c; text-decoration: none; font-weight: 500; font-size: 15px; transition: background-color 0.2s ease; }
+        .btn-lys:hover { background: #ffffff; color: #16181c; }
+        .btn-footer-tel { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid #4a4e55; color: #f4f3ef; text-decoration: none; font-weight: 500; font-size: 15px; transition: border-color 0.2s ease; }
+        .btn-footer-tel:hover { border-color: #f4f3ef; color: #f4f3ef; }
 
-        /* Testimonial quote mark (farge i theme.css) */
-        .quote-mark {
-            font-family: 'Oswald', sans-serif;
-            font-size: 8rem; line-height: 0;
-            position: absolute; top: 2rem; left: 1rem;
-        }
+        /* Seksjonsoverskrifter */
+        .kicker { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #163a63; }
+        .h2 { margin: 0 0 40px; font-size: clamp(28px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; max-width: 20ch; }
 
-        /* Logo (farge i theme.css) */
-        .logo-text {
-            font-family: 'Alfa Slab One', serif;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            line-height: 1;
-            /* Flytende: skalerer proporsjonalt med skjermbredden */
-            font-size: clamp(1.4rem, 1.1rem + 0.85vw, 2rem);
-        }
+        /* Tjenestekort */
+        .tjenestekort { background: #ffffff; border: 1px solid #e7e5df; padding: 28px; display: flex; flex-direction: column; gap: 10px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .tjenestekort:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(22,24,28,0.09); }
 
-        /* Mobile nav */
-        .mobile-nav { transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-        .mobile-nav.open { transform: translateX(0); }
+        /* Omtalekort */
+        .omtalekort { background: #ffffff; border: 1px solid #e7e5df; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
 
-        /* Floating SoMe bar */
-        .some-float a { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease; }
-        .some-float a:hover { transform: translateX(4px); }
-        .some-float .some-fb:hover { background-color: #1877F2; }
-        .some-float .some-ig:hover { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-        .some-float a:hover i { color: white !important; }
-
-        .footer-some .some-fb:hover { background-color: #1877F2 !important; }
-        .footer-some .some-ig:hover { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) !important; }
-        .footer-some a:hover i { color: white !important; }
-
-        /* Hero (bakgrunn i theme.css via .hero-section) */
-        .hero-section { min-height: calc(100vh - 80px); position: relative; }
-
-        .hero-image-wrapper { border-radius: 1.2rem; overflow: hidden; }
-
-        @keyframes kenBurns { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
-        .hero-image-wrapper img { animation: kenBurns 20s ease-in-out alternate infinite; }
-
-        @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        .hero-float { animation: heroFloat 6s ease-in-out infinite; }
-
-        @keyframes blobPulse { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.03) rotate(2deg); } }
-        .hero-blob {
-            position: absolute;
-            width: 105%; height: 105%; top: -2.5%; left: -2.5%;
-            background: radial-gradient(ellipse at 30% 50%, rgb(var(--brand-500) / 0.10) 0%, rgb(var(--brand-600) / 0.05) 50%, transparent 80%);
-            border-radius: 40% 60% 55% 45% / 55% 40% 60% 45%;
-            animation: blobPulse 8s ease-in-out infinite;
-            z-index: -1;
-        }
-
-        /* ===== Modern hero: ett bilde + flytende UI-kort ===== */
-        .hero-frame { position: relative; }
-        .hero-image-wrapper {
-            border-radius: 1.4rem;
-            box-shadow: 0 34px 70px -28px rgba(15,23,42,0.45), 0 0 0 1px var(--border-strong);
-        }
-        .hero-image-wrapper img { border-radius: 1.4rem !important; }
-
-        .hero-card {
-            position: absolute; z-index: 20;
-            background: var(--surface);
-            border: 1px solid var(--border-strong);
-            border-radius: 16px;
-            box-shadow: 0 18px 44px -12px rgba(15,23,42,0.30);
-        }
-        @keyframes floatA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-        @keyframes floatB { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
-        /* Forankret nederst til venstre, legger seg lett over bildekanten — samme plass uansett skjermbredde */
-        .hero-card-rating { bottom: 1.25rem; left: -1.25rem; padding: .8rem 1.05rem; animation: floatB 8.5s ease-in-out infinite; }
-        .hero-card-icon {
-            width: 2.4rem; height: 2.4rem; border-radius: 11px; flex-shrink: 0;
-            display: flex; align-items: center; justify-content: center;
-            background: rgb(var(--brand-600));
-        }
-        .hero-live-dot { width: .5rem; height: .5rem; border-radius: 9999px; background: #16a34a; box-shadow: 0 0 0 0 rgba(22,163,74,.5); animation: livePulse 2s ease-in-out infinite; }
-        @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(22,163,74,.45);} 70%{ box-shadow: 0 0 0 6px rgba(22,163,74,0);} 100%{ box-shadow:0 0 0 0 rgba(22,163,74,0);} }
-
-
-        @keyframes heroSlideIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes heroSlideRight { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes heroImageIn { from { opacity: 0; transform: scale(0.96) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-        .hero-enter { opacity: 0; animation: heroSlideIn 0.9s cubic-bezier(0.16,1,0.3,1) forwards; }
-        .hero-enter-right { opacity: 0; animation: heroSlideRight 0.9s cubic-bezier(0.16,1,0.3,1) forwards; }
-        .hero-enter-img { opacity: 0; animation: heroImageIn 1s cubic-bezier(0.16,1,0.3,1) forwards; }
-        .hero-d1 { animation-delay: 0.1s; } .hero-d2 { animation-delay: 0.25s; } .hero-d3 { animation-delay: 0.4s; }
-        .hero-d4 { animation-delay: 0.55s; } .hero-d5 { animation-delay: 0.7s; }
-
-        @keyframes rotateWord { 0%, 18% { opacity: 1; transform: translateY(0); } 22%, 100% { opacity: 0; transform: translateY(-100%); } }
-        .rotating-words { position: relative; display: inline-block; height: 1.2em; overflow: hidden; vertical-align: bottom; white-space: nowrap; }
-        .rotating-words span { display: block; position: absolute; top: 0; left: 0; opacity: 0; white-space: nowrap; animation: rotateWord 10s linear infinite; }
-        /* Skalér heading med viewport slik at lengste rullende ord (TUNGTRANSPORT) alltid får plass på én linje */
-        @media (min-width: 1024px) {
-            .hero-title { font-size: clamp(2.25rem, 3.5vw, 3.75rem); }
-        }
-        .rotating-words span:nth-child(1) { animation-delay: 0s; }
-        .rotating-words span:nth-child(2) { animation-delay: 2s; }
-        .rotating-words span:nth-child(3) { animation-delay: 4s; }
-        .rotating-words span:nth-child(4) { animation-delay: 6s; }
-        .rotating-words span:nth-child(5) { animation-delay: 8s; }
-
-        /* Service cards */
-        .service-card { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); cursor: default; }
-        .service-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 40px rgb(var(--brand-600) / 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
-            border-color: rgb(var(--brand-400)) !important;
-        }
-        .service-card:hover .service-icon { transform: scale(1.1); background: rgb(var(--brand-600)) !important; }
-        .service-card:hover .service-icon i { color: white !important; }
-        .service-icon { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-
-        /* Steps hover */
-        .step-item { transition: all 0.3s ease; }
-        .step-item:hover { transform: translateY(-4px); }
-        .step-circle, .step-circle i { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-
-        /* ===== "Slik fungerer det" — flere stiler ===== */
-        .hiw-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; padding: .3rem; width: max-content; max-width: 100%; margin: 0 auto;
-            background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 9999px; }
-        .hiw-opt { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; font-weight: 600;
-            color: var(--text-muted); padding: .5rem 1rem; border-radius: 9999px; cursor: pointer; background: transparent; border: 0; transition: all .25s ease; }
-        .hiw-opt:hover { color: var(--text); }
-        .hiw-opt[aria-pressed="true"] { background: rgb(var(--brand-600)); color: #fff; box-shadow: 0 4px 12px rgb(var(--brand-600) / .28); }
-
-        .hiw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.75rem 1.5rem; }
-        @media (min-width: 768px) { .hiw-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem 1rem; } }
-        .hiw-step { display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
-        .hiw-icon-wrap { position: relative; display: inline-flex; z-index: 1; }
-        .hiw-icon { width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center; transition: transform .3s cubic-bezier(.16,1,.3,1), background .3s ease, color .3s ease; }
-        .hiw-icon i { font-size: 1rem; transition: color .3s ease; }
-        .hiw-num { font-family: 'Oswald', sans-serif; font-weight: 700; }
-        .hiw-title { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-weight: 600; letter-spacing: .02em; font-size: 1.05rem; color: var(--text); }
-        .hiw-sub { color: var(--text-muted); font-size: .875rem; margin-top: .4rem; max-width: 22ch; }
-        .hiw-body { display: flex; flex-direction: column; align-items: inherit; }
-
-        /* connector line (kun "circles") */
-        .process-line { display: none; z-index: 0; }
-
-        /* badge for circles + soft */
-        [data-hiw="circles"] .hiw-num, [data-hiw="soft"] .hiw-num {
-            position: absolute; top: -.5rem; right: -.5rem; width: 1.5rem; height: 1.5rem; border-radius: 9999px;
-            background: rgb(var(--brand-600)); color: #fff; font-size: .72rem; display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 0 0 3px var(--surface); z-index: 5; }
-
-        /* --- Variant: Sirkler --- */
-        [data-hiw="circles"] .hiw-icon-wrap { margin-bottom: 1.25rem; }
-        [data-hiw="circles"] .hiw-icon { border-radius: 9999px; background: rgb(var(--brand-600)); box-shadow: 0 6px 16px rgb(var(--brand-600) / .25); }
-        [data-hiw="circles"] .hiw-icon i { color: #fff; }
-        @media (min-width: 768px) {
-            [data-hiw="circles"] .process-line { display: block; position: absolute; top: 1.5rem; left: 12.5%; right: 12.5%; height: 1px; }
-        }
-        [data-hiw="circles"] .hiw-step:hover { transform: translateY(-4px); }
-        [data-hiw="circles"] .hiw-step:hover .hiw-icon { transform: scale(1.08); background: rgb(var(--brand-700)); }
-
-        /* --- Variant: Tone (tinted rounded square) --- */
-        [data-hiw="soft"] .hiw-icon-wrap { margin-bottom: 1.25rem; }
-        [data-hiw="soft"] .hiw-icon { border-radius: 1rem; background: rgb(var(--brand-600)); box-shadow: 0 6px 16px rgb(var(--brand-600) / .25); }
-        [data-hiw="soft"] .hiw-icon i { color: #fff; }
-        @media (min-width: 768px) {
-            [data-hiw="soft"] .process-line { display: block; position: absolute; top: 1.5rem; left: 12.5%; right: 12.5%; height: 1px; }
-        }
-        [data-hiw="soft"] .hiw-step:hover { transform: translateY(-4px); }
-        [data-hiw="soft"] .hiw-step:hover .hiw-icon { transform: scale(1.08); background: rgb(var(--brand-700)); }
-        [data-hiw="soft"] .hiw-step:hover .hiw-icon i { color: #fff; }
-
-        /* --- Variant: Kort (cards) --- */
-        [data-hiw="cards"] .hiw-step { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 1rem; padding: 1.6rem 1.4rem; align-items: flex-start; text-align: left; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
-        [data-hiw="cards"] .hiw-icon-wrap { margin-bottom: 1rem; }
-        [data-hiw="cards"] .hiw-icon { border-radius: .85rem; background: rgb(var(--brand-600)); }
-        [data-hiw="cards"] .hiw-icon i { color: #fff; }
-        [data-hiw="cards"] .hiw-num { position: absolute; top: 1.1rem; right: 1.3rem; font-size: 2.1rem; line-height: 1; color: rgb(var(--brand-600) / .16); }
-        [data-hiw="cards"] .hiw-sub { max-width: none; }
-        [data-hiw="cards"] .hiw-step:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.08); border-color: rgb(var(--brand-400)); }
-
-        /* --- Variant: Minimal (big number, bare icon) --- */
-        [data-hiw="minimal"] .hiw-icon-wrap { flex-direction: column-reverse; align-items: center; gap: .35rem; margin-bottom: .9rem; }
-        [data-hiw="minimal"] .hiw-icon { width: auto; height: auto; background: transparent; }
-        [data-hiw="minimal"] .hiw-icon i { color: rgb(var(--brand-600)); font-size: 1.15rem; }
-        [data-hiw="minimal"] .hiw-num { position: static; font-size: 2.4rem; line-height: 1; color: rgb(var(--brand-600)); }
-        [data-hiw="minimal"] .hiw-step::after { content: ''; width: 1.75rem; height: 2px; background: rgb(var(--brand-600) / .35); margin-top: .9rem; border-radius: 2px; }
-        [data-hiw="minimal"] .hiw-step:hover { transform: translateY(-4px); }
-
-        /* Testimonial cards */
-        .testimonial-card { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-        .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.10); }
-
-        /* Scroll progress bar (farge i theme.css) */
-        .scroll-progress {
-            position: fixed; top: 80px; left: 0; height: 3px;
-            z-index: 49; transform-origin: left; transform: scaleX(0);
+        @media (min-width: 820px) { [data-mobile-only] { display: none !important; } }
+        @media (max-width: 819.98px) {
+            [data-desktop-only] { display: none !important; }
+            [data-steg-grid] { gap: 0 !important; grid-template-columns: 1fr !important; }
+            [data-steg-item] { padding-top: 0 !important; padding-left: 30px !important; padding-bottom: 30px !important; }
+            [data-steg-item] [data-steg-dot] { top: 4px !important; }
+            [data-steg-item]:last-child [data-steg-rail] { display: none !important; }
+            [data-hero-grid] { padding-top: 20px !important; gap: 28px !important; }
+            [data-hero-bilde] { order: -1; }
+            [data-hero-tekst] { display: flex; flex-direction: column; }
+            [data-hero-tagline] { font-size: clamp(13px, 4.2vw, 18px) !important; white-space: nowrap; }
+            [data-hero-ingress] { order: 2; margin: 20px 0 0 !important; font-size: 15px !important; line-height: 1.55 !important; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .reveal { transition: none; opacity: 1; transform: none; }
-            .hero-float, .hero-blob { animation: none; }
-            .hero-enter, .hero-enter-right, .hero-enter-img { animation: none; opacity: 1; }
-            .rotating-words span { animation: none; opacity: 0; }
-            .rotating-words span:first-child { opacity: 1; position: relative; }
-            .service-card:hover, .step-item:hover, .testimonial-card:hover { transform: none; }
-            .hero-image-wrapper img { animation: none; }
-            .hero-card-rating, .hero-card-notif, .hero-live-dot { animation: none; }
+            [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
     </style>
 </head>
-<body class="text-midnight antialiased">
+<body>
 
-    <!-- Scroll progress bar -->
-    <div class="scroll-progress" id="scrollProgress"></div>
-
-    <!-- ============ FLOATING SOME BAR (desktop) ============ -->
-    <div class="some-float hidden lg:flex fixed left-5 bottom-5 z-40 flex-row gap-2">
-        <a href="https://www.facebook.com/profile.php?id=100054575164415" target="_blank" rel="noopener" class="some-fb w-11 h-11 flex items-center justify-center rounded-full bg-slate-900/80 backdrop-blur-sm shadow-lg" aria-label="Facebook">
-            <i class="fa-brands fa-facebook-f text-white/70 text-base"></i>
-        </a>
-        <a href="https://www.instagram.com/knut.bolli/" target="_blank" rel="noopener" class="some-ig w-11 h-11 flex items-center justify-center rounded-full bg-slate-900/80 backdrop-blur-sm shadow-lg" aria-label="Instagram">
-            <i class="fa-brands fa-instagram text-white/70 text-lg"></i>
-        </a>
-    </div>
-
-    <!-- ============ HEADER ============ -->
-    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 shadow-sm">
-        <div class="w-full px-6 lg:px-8 xl:px-16 2xl:px-24">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo -->
-                <a href="/" class="group">
-                    <span class="logo-text">Bolli</span><span class="logo-text logo-accent" style="font-weight:400;margin-left:0.2em;">Motor</span>
-                </a>
-
-                <!-- Desktop Nav -->
-                <nav class="hidden lg:flex items-center gap-8">
-                    <a href="#services" class="text-slate-500 hover:text-slate-900 text-sm font-medium tracking-wide uppercase transition-colors">Tjenester</a>
-                    <a href="om-oss.html" class="text-slate-500 hover:text-slate-900 text-sm font-medium tracking-wide uppercase transition-colors">Om Oss</a>
-                    <a href="#testimonials" class="text-slate-500 hover:text-slate-900 text-sm font-medium tracking-wide uppercase transition-colors">Omtaler</a>
-                    <a href="#contact" class="text-slate-500 hover:text-slate-900 text-sm font-medium tracking-wide uppercase transition-colors">Kontakt</a>
-                    <a href="/min-garasje" class="btn-glow inline-flex items-center gap-1.5 bg-transparent text-blue-600 border border-blue-600 font-semibold text-xs px-4 py-2 rounded-lg uppercase tracking-wide hover:bg-blue-600 hover:text-white transition-colors">
-                        <i class="fa-solid fa-right-to-bracket text-[11px]"></i> Min Garasje
-                    </a>
-                </nav>
-
-                <!-- Mobile Hamburger -->
-                <button id="menuBtn" class="lg:hidden text-2xl text-slate-900" aria-label="&Aring;pne meny">
-                    <i class="fa-solid fa-bars"></i>
+    <!-- ============ TOPPMENY ============ -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div style="display: flex; align-items: center; gap: 6px; min-width: 0">
+                <button data-mobile-only="1" class="burger" id="menyBtn" aria-label="Meny" aria-expanded="false">
+                    <svg id="burgerIkon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                    <svg id="lukkIkon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display: none"><path d="M6 6l12 12M18 6L6 18"></path></svg>
                 </button>
+                <a href="#topp" class="logo-link">Bolli Motor AS</a>
             </div>
+            <nav data-desktop-only="1" style="display: flex; align-items: center; justify-content: center; gap: 4px; flex: 1">
+                <a href="#tjenester" class="navlink">Tjenester</a>
+                <a href="om-oss.html" class="navlink">Om oss</a>
+                <a href="#omtaler" class="navlink">Omtaler</a>
+                <a href="#kontakt" class="navlink">Kontakt</a>
+            </nav>
+            <nav style="display: flex; align-items: center; gap: 8px; flex-shrink: 0">
+                <a href="tel:+4771295872" class="ikonknapp" aria-label="Ring oss" title="Ring 712 95 872">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>
+                </a>
+                <a href="/min-garasje" target="_blank" rel="noopener" class="ikonknapp" aria-label="Min Garasje" title="Min Garasje">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.5-3.3 4.3-5 7.5-5s6 1.7 7.5 5"></path></svg>
+                </a>
+            </nav>
         </div>
     </header>
 
-    <!-- Mobile Nav Overlay -->
-    <div id="mobileNav" class="mobile-nav fixed inset-0 z-[60] bg-slate-900 flex flex-col justify-center items-start gap-8 px-12">
-        <button id="closeMenuBtn" class="absolute top-6 right-6 text-white text-3xl" aria-label="Lukk meny">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        <a href="#services" class="mobile-link font-display text-white text-3xl uppercase tracking-widest transition-colors">Tjenester</a>
-        <a href="om-oss.html" class="mobile-link font-display text-white text-3xl uppercase tracking-widest transition-colors">Om Oss</a>
-        <a href="#testimonials" class="mobile-link font-display text-white text-3xl uppercase tracking-widest transition-colors">Omtaler</a>
-        <a href="#contact" class="mobile-link font-display text-white text-3xl uppercase tracking-widest transition-colors">Kontakt</a>
-        <a href="/min-garasje" class="mobile-link mt-4 btn-glow inline-flex items-center gap-2 bg-transparent text-white border-2 border-blue-500 font-bold text-lg px-10 py-4 rounded-xl uppercase tracking-wider hover:bg-blue-600"><i class="fa-solid fa-right-to-bracket"></i> Min Garasje</a>
-        <div class="flex gap-6 mt-8">
-            <a href="https://www.facebook.com/profile.php?id=100054575164415" target="_blank" rel="noopener" class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: #1877F2;" aria-label="Facebook">
-                <i class="fa-brands fa-facebook-f text-white text-lg"></i>
-            </a>
-            <a href="https://www.instagram.com/knut.bolli/" target="_blank" rel="noopener" class="w-12 h-12 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);" aria-label="Instagram">
-                <i class="fa-brands fa-instagram text-white text-lg"></i>
-            </a>
+    <!-- Mobilmeny -->
+    <div id="menyBakteppe" class="meny-bakteppe" style="display: none"></div>
+    <nav id="mobilMeny" class="mobilmeny" style="display: none">
+        <div class="mobilmeny-inner">
+            <a href="#tjenester" class="meny-lenke">Tjenester</a>
+            <a href="om-oss.html">Om oss</a>
+            <a href="#omtaler" class="meny-lenke">Omtaler</a>
+            <a href="#kontakt" class="meny-lenke">Kontakt</a>
         </div>
-    </div>
-
+    </nav>
 
     <!-- ============ HERO ============ -->
-    <section id="booking" class="hero-section relative overflow-hidden pt-20 pb-8 lg:pt-0 lg:pb-0">
-        <div class="dot-pattern absolute inset-0"></div>
-
-        <div class="relative lg:pl-8 xl:pl-16 2xl:pl-24 lg:min-h-[calc(100vh-80px)] flex items-center">
-            <div class="grid lg:grid-cols-[1fr_1.5fr] gap-6 lg:gap-14 items-center w-full py-6 lg:py-0 px-6 lg:px-0">
-
-                <!-- Left: Content -->
-                <div class="order-2 lg:order-1 lg:mt-24">
-                    <h1 class="hero-title hero-enter-right hero-d2 font-display text-4xl md:text-5xl font-bold uppercase leading-[1.1] mb-6">
-                        <span class="text-slate-900">Ditt verksted for</span><br>
-                        <span class="rotating-words text-blue-600" style="width: 100%;">
-                            <span>personbil</span>
-                            <span>tungtransport</span>
-                            <span>landbruk</span>
-                            <span>anlegg</span>
-                            <span>EU-kontroll</span>
-                        </span>
-                    </h1>
-
-                    <p class="hero-enter hero-d3 text-slate-500 text-lg md:text-xl leading-relaxed mb-4 max-w-lg">
-                        Moderne mekanikk. Gammeldagse verdier.
-                    </p>
-
-                    <div class="hero-enter hero-d4 flex flex-col sm:flex-row gap-2.5 lg:gap-3 mb-4">
-                        <a href="/booking" class="group inline-flex items-center justify-center gap-2 whitespace-nowrap bg-blue-600 text-white font-semibold text-sm px-4 py-3 lg:px-5 xl:text-base xl:px-7 xl:py-4 rounded-2xl hover:bg-blue-700 transition-all duration-300 hover:shadow-xl hover:shadow-blue-600/25 hover:-translate-y-0.5">
-                            <i class="fa-solid fa-wrench text-sm transition-transform duration-300 group-hover:rotate-12"></i>
-                            Book Service
-                        </a>
-                        <a href="/deler" class="group inline-flex items-center justify-center gap-2 whitespace-nowrap bg-white text-slate-800 font-semibold text-sm px-4 py-3 lg:px-5 xl:text-base xl:px-7 xl:py-4 rounded-2xl border border-slate-200 transition-all duration-300 hover:border-blue-600 hover:text-blue-600 hover:shadow-lg hover:-translate-y-0.5">
-                            <i class="fa-solid fa-box-open text-sm text-blue-600"></i>
-                            Deleforespørsel
-                        </a>
-                    </div>
-                    <p class="hero-enter hero-d4 text-sm text-slate-500 max-w-lg">
-                        <i class="fa-solid fa-calendar-check text-blue-500 mr-1"></i> Bestill time og deler gjennom v&aring;r bookingportal &mdash; f&oslash;lg status p&aring; jobben, historikk og dine biler inne i Min Garasje.
-                    </p>
+    <section id="topp" style="background: #fbfaf7">
+        <div data-hero-grid="1" style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(40px, 6vw, 72px) 24px clamp(48px, 7vw, 88px); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(32px, 5vw, 56px); align-items: center">
+            <div data-hero-tekst="1">
+                <h1 style="margin: 0 0 18px; font-size: clamp(34px, 6vw, 54px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 700; max-width: 15ch; text-wrap: pretty">Ditt verksted for <span id="rotOrd" style="color: #163a63; display: inline-block; transition: opacity 0.35s ease, transform 0.35s ease">personbil</span></h1>
+                <p data-hero-tagline="1" style="margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: #5c6470; font-weight: 500; letter-spacing: 0.01em">Moderne mekanikk. Gammeldagse verdier.</p>
+                <p data-hero-ingress="1" style="margin: 0 0 28px; font-size: 17px; line-height: 1.6; color: #454b54; max-width: 48ch; text-wrap: pretty">Bestill time og deler gjennom v&aring;r bookingportal &mdash; f&oslash;lg status p&aring; jobben, historikk og dine biler inne i Min Garasje.</p>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+                    <a href="/booking" target="_blank" rel="noopener" class="btn-dark">Book service</a>
+                    <a href="/deler" target="_blank" rel="noopener" class="btn-omriss">Deleforesp&oslash;rsel</a>
                 </div>
-
-                <!-- Right: Image (ett bilde + flytende UI-kort) -->
-                <div class="order-1 lg:order-2 relative lg:pr-4">
-                    <div class="hero-enter-img hero-d3 relative z-10 mt-0 lg:mt-24">
-                        <div class="hero-frame">
-                            <div class="hero-image-wrapper">
-                                <img src="images/workshop-exterior.jpg" alt="Bolli Motor verksted" class="w-full lg:h-[65vh] lg:max-h-[600px] object-cover" loading="eager">
-                            </div>
-
-                            <!-- Flytende: Google-vurdering -->
-                            <div class="hero-card hero-card-rating hero-enter hero-d4 flex items-center gap-3">
-                                <svg class="w-7 h-7 flex-shrink-0" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-                                <div class="leading-tight">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="font-display font-bold text-lg text-slate-900">4,9</span>
-                                        <span class="flex gap-0.5 text-xs text-amber-400">
-                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                                        </span>
-                                    </div>
-                                    <span class="text-slate-400 text-xs">43 omtaler p&aring; Google</span>
-                                </div>
+            </div>
+            <div data-hero-bilde="1" style="position: relative">
+                <div style="width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: #e7e5df">
+                    <img src="images/workshop-exterior.jpg" alt="Bolli Motor verksted" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover">
+                </div>
+                <div style="position: absolute; left: 16px; bottom: -22px; background: #ffffff; border: 1px solid #e7e5df; border-radius: 12px; box-shadow: 0 10px 30px rgba(22,24,28,0.12); padding: 12px 16px; display: flex; align-items: center; gap: 11px">
+                    <svg width="22" height="22" viewBox="0 0 48 48" style="flex-shrink: 0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 2px">
+                            <span style="font-size: 15px; font-weight: 700; line-height: 1">4,9</span>
+                            <div style="display: flex; gap: 1px">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
                             </div>
                         </div>
+                        <p style="margin: 0; font-size: 12px; color: #5c6470; white-space: nowrap">43 omtaler p&aring; Google</p>
                     </div>
-                    <div class="hero-blob hidden lg:block"></div>
                 </div>
-
             </div>
         </div>
+    </section>
 
+    <!-- ============ TJENESTER ============ -->
+    <section id="tjenester" style="background: #f4f3ef; scroll-margin-top: 60px">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(64px, 9vw, 104px) 24px">
+            <p class="kicker">Alt under ett tak</p>
+            <h2 class="h2" style="margin-bottom: 16px">V&aring;re tjenester</h2>
+            <p style="margin: 0 0 40px; font-size: 17px; line-height: 1.6; color: #454b54; max-width: 56ch">Vi arbeider med alt av mekanisk arbeid p&aring; ulike typer kj&oslash;ret&oslash;y og maskiner. Usikker p&aring; hva du trenger? Ring oss, s&aring; finner vi ut av det sammen.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+                <div data-reveal="1" class="tjenestekort">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15.5h15M5.5 15.5l1.6-5.2A3 3 0 0 1 10 8.2h4a3 3 0 0 1 2.9 2.1l1.6 5.2"></path><path d="M4.5 15.5v3h2.6v-3M19.5 15.5v3h-2.6v-3"></path><circle cx="8" cy="12.6" r="0.7" fill="#163a63"></circle><circle cx="16" cy="12.6" r="0.7" fill="#163a63"></circle></svg>
+                    <h3 style="margin: 6px 0 0; font-size: 19px; font-weight: 700">Personbil og varebil</h3>
+                    <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.55; color: #5c6470">Alle merker. Fra EU-kontroll og service til feils&oslash;king og dekkskift &mdash; vi tar vare p&aring; bilen din.</p>
+                    <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.5; color: #454b54">
+                        <li>EU-kontroll</li>
+                        <li>Service og vedlikehold</li>
+                        <li>Feils&oslash;king og diagnose</li>
+                        <li>Dekk-tjenester</li>
+                    </ul>
+                </div>
+                <div data-reveal="1" class="tjenestekort">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16.5V7.5h10v9M12.5 10.5h4l3 3v3"></path><path d="M2.5 16.5h1.4M9.6 16.5h3.4M18.6 16.5h1.4"></path><circle cx="6.2" cy="17.4" r="1.8"></circle><circle cx="16.4" cy="17.4" r="1.8"></circle></svg>
+                    <h3 style="margin: 6px 0 0; font-size: 19px; font-weight: 700">Tungbil</h3>
+                    <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.55; color: #5c6470">Eneste tungbilverksted i omr&aring;det.</p>
+                    <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.5; color: #454b54">
+                        <li>EU-kontroll</li>
+                        <li>Service og vedlikehold</li>
+                        <li>Feils&oslash;king og reparasjon</li>
+                        <li>Hydraulikkverksted</li>
+                        <li>Sveising</li>
+                    </ul>
+                </div>
+                <div data-reveal="1" class="tjenestekort">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="16.5" r="4"></circle><circle cx="17.6" cy="17.5" r="2.6"></circle><path d="M4.5 12.5V8.5h4.2l1.8 4M10.5 12.5h6.6v2.4"></path></svg>
+                    <h3 style="margin: 6px 0 0; font-size: 19px; font-weight: 700">Anlegg og landbruk</h3>
+                    <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.55; color: #5c6470">Sertifisert for anleggsmaskiner.</p>
+                    <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.5; color: #454b54">
+                        <li>Service og reparasjon</li>
+                        <li>Vedlikehold</li>
+                        <li>Hydraulikkverksted</li>
+                        <li>Sveising</li>
+                        <li>Utrykning ved behov &mdash; vi kommer til deg</li>
+                    </ul>
+                </div>
+                <div data-reveal="1" class="tjenestekort">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="16.5" r="3.2"></circle><circle cx="19" cy="16.5" r="3.2"></circle><path d="M5 16.5l4-5h5l-3.4 5M9 11.5L7.6 8.5h-2M14 11.5l2.6 3.4M13.4 8.5h3.2"></path></svg>
+                    <h3 style="margin: 6px 0 0; font-size: 19px; font-weight: 700">MC og moped</h3>
+                    <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.55; color: #5c6470">Klar til sesongen.</p>
+                    <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.5; color: #454b54">
+                        <li>Service og vedlikehold</li>
+                        <li>Feils&oslash;king og reparasjon</li>
+                        <li>Klargj&oslash;ring for sesong</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- ============ SLIK FUNGERER DET ============ -->
-    <div class="py-16 lg:py-20 bg-white border-b border-slate-100">
-        <div class="max-w-5xl mx-auto px-6 lg:px-8">
-            <p class="text-center text-xs uppercase tracking-[0.25em] text-slate-400 font-medium mb-3 reveal">Slik fungerer det</p>
-            <h2 class="text-center font-display text-2xl md:text-3xl font-bold uppercase mb-12 lg:mb-14 reveal">Enkelt med Min Garasje</h2>
-
-            <div id="hiwGrid" data-hiw="soft" class="hiw-grid relative">
-                <div class="process-line"></div>
-
-                <div class="hiw-step reveal">
-                    <div class="hiw-icon-wrap">
-                        <div class="hiw-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
-                        <span class="hiw-num">1</span>
+    <section data-steg-sec="1" style="background: #fbfaf7">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(64px, 9vw, 104px) 24px">
+            <p class="kicker">Slik fungerer det</p>
+            <h2 class="h2">Enkelt med Min Garasje</h2>
+            <div style="position: relative">
+                <div data-desktop-only="1" style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #e7e5df"></div>
+                <div data-steg-fill="1" data-desktop-only="1" style="position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: #163a63"></div>
+                <div data-steg-grid="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+                    <div data-steg-item="1" style="position: relative; padding-top: 20px">
+                        <div data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; bottom: 0; width: 2px; background: #e7e5df"></div>
+                        <div data-steg-seg="1" data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; width: 2px; height: 100%; background: #163a63"></div>
+                        <span data-steg-dot="1" style="position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 999px; box-sizing: border-box; background: #fbfaf7; border: 2px solid #e7e5df; transition: background-color 0.4s ease, border-color 0.4s ease"></span>
+                        <p style="margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #163a63">Steg 1</p>
+                        <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Bestill online</h3>
+                        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c6470">Bestill time og deler online &mdash; det tar under ett minutt.</p>
                     </div>
-                    <div class="hiw-body">
-                        <span class="hiw-title">Bestill online</span>
-                        <span class="hiw-sub">Bestill time og deler online</span>
+                    <div data-steg-item="1" style="position: relative; padding-top: 20px">
+                        <div data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; bottom: 0; width: 2px; background: #e7e5df"></div>
+                        <div data-steg-seg="1" data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; width: 2px; height: 100%; background: #163a63"></div>
+                        <span data-steg-dot="1" style="position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 999px; box-sizing: border-box; background: #fbfaf7; border: 2px solid #e7e5df; transition: background-color 0.4s ease, border-color 0.4s ease"></span>
+                        <p style="margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #163a63">Steg 2</p>
+                        <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Vi bekrefter</h3>
+                        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c6470">Vi bekrefter ordren din med tidspunkt og pris.</p>
                     </div>
-                </div>
-
-                <div class="hiw-step reveal reveal-delay-1">
-                    <div class="hiw-icon-wrap">
-                        <div class="hiw-icon"><i class="fa-solid fa-clipboard-check"></i></div>
-                        <span class="hiw-num">2</span>
+                    <div data-steg-item="1" style="position: relative; padding-top: 20px">
+                        <div data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; bottom: 0; width: 2px; background: #e7e5df"></div>
+                        <div data-steg-seg="1" data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; width: 2px; height: 100%; background: #163a63"></div>
+                        <span data-steg-dot="1" style="position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 999px; box-sizing: border-box; background: #fbfaf7; border: 2px solid #e7e5df; transition: background-color 0.4s ease, border-color 0.4s ease"></span>
+                        <p style="margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #163a63">Steg 3</p>
+                        <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">F&oslash;lg jobben live</h3>
+                        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c6470">F&oslash;lg status underveis i Min Garasje.</p>
                     </div>
-                    <div class="hiw-body">
-                        <span class="hiw-title">Vi bekrefter</span>
-                        <span class="hiw-sub">Vi bekrefter ordren din</span>
+                    <div data-steg-item="1" style="position: relative; padding-top: 20px">
+                        <div data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; bottom: 0; width: 2px; background: #e7e5df"></div>
+                        <div data-steg-seg="1" data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; width: 2px; height: 100%; background: #163a63"></div>
+                        <span data-steg-dot="1" style="position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 999px; box-sizing: border-box; background: #fbfaf7; border: 2px solid #e7e5df; transition: background-color 0.4s ease, border-color 0.4s ease"></span>
+                        <p style="margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #163a63">Steg 4</p>
+                        <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Hent og betal</h3>
+                        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c6470">Historikk p&aring; hva som er gjort lagres i Min Garasje.</p>
                     </div>
-                </div>
-
-                <div class="hiw-step reveal reveal-delay-2">
-                    <div class="hiw-icon-wrap">
-                        <div class="hiw-icon"><i class="fa-solid fa-wrench"></i></div>
-                        <span class="hiw-num">3</span>
-                    </div>
-                    <div class="hiw-body">
-                        <span class="hiw-title">F&oslash;lg jobben live</span>
-                        <span class="hiw-sub">F&oslash;lg status underveis i Min Garasje</span>
-                    </div>
-                </div>
-
-                <div class="hiw-step reveal reveal-delay-3">
-                    <div class="hiw-icon-wrap">
-                        <div class="hiw-icon"><i class="fa-solid fa-car-side"></i></div>
-                        <span class="hiw-num">4</span>
-                    </div>
-                    <div class="hiw-body">
-                        <span class="hiw-title">Hent &amp; betal</span>
-                        <span class="hiw-sub">Historikk p&aring; hva som er gjort lagres</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ============ SERVICES — HYBRID ============ -->
-    <section id="services" class="py-20 lg:py-28 bg-white">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-14 reveal">
-                <span class="text-blue-500 text-sm tracking-[0.3em] uppercase font-medium">Alt Under &Eacute;tt Tak</span>
-                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold uppercase mt-3 mb-4">V&aring;re Tjenester</h2>
-                <div class="rule-accent mx-auto mb-6"></div>
-            </div>
-
-            <!-- Featured: Personbil & Varebil -->
-            <div class="reveal service-card bg-slate-50 rounded-xl p-8 lg:p-10 border border-slate-100 mb-6">
-                <div class="grid lg:grid-cols-3 gap-8 items-center">
-                    <div class="lg:col-span-1">
-                        <div class="flex items-center gap-3 mb-4">
-                            <div class="service-icon w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-car text-blue-600"></i>
-                            </div>
-                            <h4 class="font-display text-2xl font-bold uppercase">Personbil &amp; Varebil</h4>
-                        </div>
-                        <p class="text-sm text-slate-500 leading-relaxed">Alle merker. Fra EU-kontroll og service til feils&oslash;king og dekkskift &mdash; vi tar vare p&aring; bilen din.</p>
-                    </div>
-                    <ul class="lg:col-span-2 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-slate-600">
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-1 text-xs"></i>EU-kontroll</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-1 text-xs"></i>Service og vedlikehold</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-1 text-xs"></i>Feils&oslash;king og diagnose</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-1 text-xs"></i>Dekk-tjenester</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6 mb-14">
-
-                <!-- Tungbil -->
-                <div class="reveal reveal-delay-1 service-card bg-slate-50 rounded-xl p-6 border border-slate-100">
-                    <div class="flex items-center gap-3 mb-1">
-                        <div class="service-icon w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                            <i class="fa-solid fa-truck text-blue-600 text-sm"></i>
-                        </div>
-                        <h4 class="font-display text-lg font-semibold uppercase">Tungbil</h4>
-                    </div>
-                    <p class="text-sm md:text-xs text-slate-400 mb-4 ml-[52px]">Eneste tungbilverksted i omr&aring;det</p>
-                    <ul class="space-y-1.5 text-sm md:text-xs text-slate-600">
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>EU-kontroll</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Service og vedlikehold</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Feils&oslash;king og reparasjon</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Hydraulikkverksted</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Sveising</li>
-                    </ul>
-                </div>
-
-                <!-- Anlegg & Landbruk -->
-                <div class="reveal reveal-delay-2 service-card bg-slate-50 rounded-xl p-6 border border-slate-100">
-                    <div class="flex items-center gap-3 mb-1">
-                        <div class="service-icon w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                            <i class="fa-solid fa-tractor text-blue-600 text-sm"></i>
-                        </div>
-                        <h4 class="font-display text-lg font-semibold uppercase">Anlegg &amp; Landbruk</h4>
-                    </div>
-                    <p class="text-sm md:text-xs text-slate-400 mb-4 ml-[52px]">Sertifisert for anleggsmaskiner</p>
-                    <ul class="space-y-1.5 text-sm md:text-xs text-slate-600">
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Service og reparasjon</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Vedlikehold</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Hydraulikkverksted</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Sveising</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Utrykning ved behov &mdash; vi kommer til deg</li>
-                    </ul>
-                </div>
-
-                <!-- MC & Moped -->
-                <div class="reveal reveal-delay-3 service-card bg-slate-50 rounded-xl p-6 border border-slate-100">
-                    <div class="flex items-center gap-3 mb-1">
-                        <div class="service-icon w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                            <i class="fa-solid fa-motorcycle text-blue-600 text-sm"></i>
-                        </div>
-                        <h4 class="font-display text-lg font-semibold uppercase">MC &amp; Moped</h4>
-                    </div>
-                    <p class="text-sm md:text-xs text-slate-400 mb-4 ml-[52px]">Klar til sesongen</p>
-                    <ul class="space-y-1.5 text-sm md:text-xs text-slate-600">
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Service og vedlikehold</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Feils&oslash;king og reparasjon</li>
-                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-0.5 text-xs md:text-[10px]"></i>Klargj&oslash;ring for sesong</li>
-                    </ul>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- ============ TESTIMONIALS (Google Reviews) ============ -->
-    <section id="testimonials" class="py-20 lg:py-28 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-14 reveal">
-                <div class="inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-2 mb-6">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-                    <span class="font-display font-bold text-lg">4,9</span>
-                    <div class="flex gap-0.5 text-xs">
-                        <i class="fa-solid fa-star text-amber-400"></i>
-                        <i class="fa-solid fa-star text-amber-400"></i>
-                        <i class="fa-solid fa-star text-amber-400"></i>
-                        <i class="fa-solid fa-star text-amber-400"></i>
-                        <i class="fa-solid fa-star text-amber-400"></i>
-                    </div>
-                    <span class="text-slate-400 text-sm">(43 anmeldelser)</span>
-                </div>
-                <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold uppercase mt-3 mb-4">Hva Kundene Sier</h2>
-                <div class="rule-accent mx-auto"></div>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                <!-- Evelyn Hansen — 5/5 -->
-                <div class="reveal reveal-delay-1 testimonial-card relative bg-white rounded-xl p-6 border border-slate-100">
-                    <div class="quote-mark">&ldquo;</div>
-                    <div class="relative z-10">
-                        <div class="flex mb-3 text-xs gap-0.5">
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                        </div>
-                        <p class="text-slate-500 text-sm leading-relaxed mb-5">&laquo;Effektive. Trivelige folk. Gode priser. Veldig service vennlige.&raquo;</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center">
-                                <span class="font-display text-xs font-bold text-blue-600">EH</span>
-                            </div>
-                            <div>
-                                <p class="font-semibold text-sm">Evelyn Hansen</p>
-                                <p class="text-slate-400 text-xs">for ett &aring;r siden</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Jarle Bertin Aalberg — 5/5 -->
-                <div class="reveal reveal-delay-2 testimonial-card relative bg-white rounded-xl p-6 border border-slate-100">
-                    <div class="quote-mark">&ldquo;</div>
-                    <div class="relative z-10">
-                        <div class="flex mb-3 text-xs gap-0.5">
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                        </div>
-                        <p class="text-slate-500 text-sm leading-relaxed mb-5">&laquo;God service og hyggelige folk som utf&oslash;rer godt arbeid.&raquo;</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center">
-                                <span class="font-display text-xs font-bold text-blue-600">JA</span>
-                            </div>
-                            <div>
-                                <p class="font-semibold text-sm">Jarle Bertin Aalberg</p>
-                                <p class="text-slate-400 text-xs">for 7 &aring;r siden</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Geir Arne Sellevik — 4/5 -->
-                <div class="reveal reveal-delay-3 testimonial-card relative bg-white rounded-xl p-6 border border-slate-100">
-                    <div class="quote-mark">&ldquo;</div>
-                    <div class="relative z-10">
-                        <div class="flex mb-3 text-xs gap-0.5">
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-slate-200"></i>
-                        </div>
-                        <p class="text-slate-500 text-sm leading-relaxed mb-5">&laquo;Ett bra verksted &aring; god service. Anbefales.&raquo;</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center">
-                                <span class="font-display text-xs font-bold text-blue-600">GS</span>
-                            </div>
-                            <div>
-                                <p class="font-semibold text-sm">Geir Arne Sellevik</p>
-                                <p class="text-slate-400 text-xs">for 3 &aring;r siden</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Odd Eirik Hegge — 5/5 -->
-                <div class="reveal reveal-delay-1 testimonial-card relative bg-white rounded-xl p-6 border border-slate-100">
-                    <div class="quote-mark">&ldquo;</div>
-                    <div class="relative z-10">
-                        <div class="flex mb-3 text-xs gap-0.5">
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                        </div>
-                        <p class="text-slate-500 text-sm leading-relaxed mb-5">&laquo;God service. Trivelige og dyktige fagfolk som jobber der.&raquo;</p>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center">
-                                <span class="font-display text-xs font-bold text-blue-600">OH</span>
-                            </div>
-                            <div>
-                                <p class="font-semibold text-sm">Odd Eirik Hegge</p>
-                                <p class="text-slate-400 text-xs">for 7 &aring;r siden</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Google CTA -->
-            <div class="text-center mt-10 reveal">
-                <a href="https://www.google.com/maps/search/?api=1&query=Bolli+Motor+AS" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-slate-500 hover:text-blue-600 text-sm font-medium transition-colors">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-                    Se alle 43 anmeldelser p&aring; Google
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- ============ CONTACT / FOOTER ============ -->
-    <section id="contact" class="footer-dark text-white">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28">
-            <div class="grid lg:grid-cols-2 gap-16">
-                <!-- Info -->
-                <div class="reveal">
-                    <span class="text-blue-400 text-sm tracking-[0.3em] uppercase font-medium">Finn Oss</span>
-                    <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold uppercase mt-3 mb-4">Ta Kontakt</h2>
-                    <p class="text-white/60 text-sm mb-8"><i class="fa-solid fa-calendar-check text-blue-400 mr-2"></i>Bestill time og deler gjennom v&aring;r bookingportal &mdash; f&oslash;lg status p&aring; jobben, historikk og dine biler inne i Min Garasje.</p>
-                    <div class="rule-accent-white mb-10"></div>
-
-                    <div class="space-y-8">
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-location-dot text-blue-400"></i>
-                            </div>
-                            <div>
-                                <p class="font-semibold mb-1">Adresse</p>
-                                <p class="text-white/50 text-sm leading-relaxed">Bolli Motor AS<br>&Oslash;rjavikvegen 2<br>6493 Lyngstad</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-phone text-blue-400"></i>
-                            </div>
-                            <div>
-                                <p class="font-semibold mb-1">Telefon</p>
-                                <a href="tel:+4771295872" class="text-white/50 text-sm hover:text-white transition-colors">712 95 872</a>
-                                <br>
-                                <a href="tel:+4795729141" class="text-white/50 text-sm hover:text-white transition-colors">957 29 141</a>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-envelope text-blue-400"></i>
-                            </div>
-                            <div>
-                                <p class="font-semibold mb-1">E-post</p>
-                                <a href="mailto:Post@bollimotor.no" class="text-white/50 text-sm hover:text-white transition-colors">Post@bollimotor.no</a>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                                <i class="fa-solid fa-clock text-blue-400"></i>
-                            </div>
-                            <div>
-                                <p class="font-semibold mb-1">&Aring;pningstider</p>
-                                <div class="text-white/50 text-sm space-y-1">
-                                    <p>Mandag &ndash; Fredag: <span class="text-white/70">08:00 &ndash; 16:00</span></p>
-                                    <p>L&oslash;rdag &ndash; S&oslash;ndag: <span class="text-white/70">Stengt</span></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Google Maps Embed -->
-                <div class="reveal reveal-delay-2 relative group">
-                    <div class="rounded-xl overflow-hidden h-full min-h-[450px] shadow-xl">
-                        <iframe
-                            src="https://maps.google.com/maps?q=Bolli+Motor+AS,+%C3%98rjavikvegen+2,+6493+Lyngstad&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                            width="100%" height="100%" style="border:0;min-height:450px;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                    </div>
-                    <!-- Hover CTA -->
-                    <a href="https://www.google.com/maps/search/?api=1&query=Bolli+Motor+AS+%C3%98rjavikvegen+2+6493+Lyngstad"
-                       target="_blank" rel="noopener"
-                       class="absolute bottom-5 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur text-slate-800 text-xs font-semibold px-5 py-2.5 rounded-full shadow-lg
-                              translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 flex items-center gap-2 z-10">
-                        <i class="fa-solid fa-diamond-turn-right text-blue-500"></i>
-                        &Aring;pne veibeskrivelse
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer bottom -->
-        <div class="border-t border-white/10">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-                <div>
-                    <span class="logo-text" style="font-size: 1rem; color:#fff; opacity: 0.55;">Bolli Motor</span>
-                </div>
-                <div class="text-center">
-                    <p class="text-white/30 text-sm">&copy; 2026 Bolli Motor. Alle rettigheter reservert.</p>
-                    <p class="text-white/20 text-xs mt-1">Laget av <a href="https://verkstedpakken.no" target="_blank" rel="noopener" class="text-white/30 hover:text-blue-400 transition-colors">Verkstedpakken</a></p>
-                </div>
-                <div class="footer-some flex gap-4">
-                    <a href="https://www.facebook.com/profile.php?id=100054575164415" target="_blank" rel="noopener" class="some-fb w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center transition-all duration-300" aria-label="Facebook">
-                        <i class="fa-brands fa-facebook-f text-white/70 text-base"></i>
-                    </a>
-                    <a href="https://www.instagram.com/knut.bolli/" target="_blank" rel="noopener" class="some-ig w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center transition-all duration-300" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram text-white/70 text-lg"></i>
-                    </a>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- ============ OMTALER ============ -->
+    <section id="omtaler" style="background: #f4f3ef; scroll-margin-top: 60px">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(64px, 9vw, 104px) 24px">
+            <p class="kicker">4,9 av 5 &middot; 43 anmeldelser</p>
+            <h2 class="h2">Hva kundene sier</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+                <div data-reveal="1" class="omtalekort">
+                    <div style="display: flex; align-items: center; gap: 12px">
+                        <span style="width: 38px; height: 38px; border-radius: 999px; background: #163a63; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex-shrink: 0">EH</span>
+                        <div style="flex: 1; min-width: 0">
+                            <p style="margin: 0; font-weight: 600; font-size: 15px">Evelyn Hansen</p>
+                            <p style="margin: 0; font-size: 13px; color: #5c6470">for ett &aring;r siden</p>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink: 0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+                    </div>
+                    <div style="display: flex; gap: 2px">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                    </div>
+                    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #16181c">&laquo;Effektive. Trivelige folk. Gode priser. Veldig service vennlige.&raquo;</p>
+                </div>
+                <div data-reveal="1" class="omtalekort">
+                    <div style="display: flex; align-items: center; gap: 12px">
+                        <span style="width: 38px; height: 38px; border-radius: 999px; background: #0f8a4d; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex-shrink: 0">JA</span>
+                        <div style="flex: 1; min-width: 0">
+                            <p style="margin: 0; font-weight: 600; font-size: 15px">Jarle Bertin Aalberg</p>
+                            <p style="margin: 0; font-size: 13px; color: #5c6470">for 7 &aring;r siden</p>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink: 0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+                    </div>
+                    <div style="display: flex; gap: 2px">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                    </div>
+                    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #16181c">&laquo;God service og hyggelige folk som utf&oslash;rer godt arbeid.&raquo;</p>
+                </div>
+                <div data-reveal="1" class="omtalekort">
+                    <div style="display: flex; align-items: center; gap: 12px">
+                        <span style="width: 38px; height: 38px; border-radius: 999px; background: #8a5a2e; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex-shrink: 0">GS</span>
+                        <div style="flex: 1; min-width: 0">
+                            <p style="margin: 0; font-weight: 600; font-size: 15px">Geir Arne Sellevik</p>
+                            <p style="margin: 0; font-size: 13px; color: #5c6470">for 3 &aring;r siden</p>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink: 0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+                    </div>
+                    <div style="display: flex; gap: 2px">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                    </div>
+                    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #16181c">&laquo;Ett bra verksted &aring; god service. Anbefales.&raquo;</p>
+                </div>
+                <div data-reveal="1" class="omtalekort">
+                    <div style="display: flex; align-items: center; gap: 12px">
+                        <span style="width: 38px; height: 38px; border-radius: 999px; background: #454b54; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex-shrink: 0">OH</span>
+                        <div style="flex: 1; min-width: 0">
+                            <p style="margin: 0; font-weight: 600; font-size: 15px">Odd Eirik Hegge</p>
+                            <p style="margin: 0; font-size: 13px; color: #5c6470">for 7 &aring;r siden</p>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink: 0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+                    </div>
+                    <div style="display: flex; gap: 2px">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                    </div>
+                    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #16181c">&laquo;God service. Trivelige og dyktige fagfolk som jobber der.&raquo;</p>
+                </div>
+            </div>
+            <p style="margin: 24px 0 0"><a href="https://www.google.com/maps/search/?api=1&query=Bolli+Motor+AS" target="_blank" rel="noopener" style="font-weight: 600; font-size: 15px">Se alle 43 anmeldelser p&aring; Google &rarr;</a></p>
+        </div>
+    </section>
 
-    <!-- ============ LYS / MØRK MODUS ============ -->
-    <div class="theme-dock" id="themeDock">
-        <button class="theme-dock-btn" id="darkToggle" aria-label="Bytt til m&oslash;rkt tema"><i class="fa-solid fa-moon"></i></button>
-    </div>
+    <!-- ============ KONTAKT ============ -->
+    <section id="kontakt" style="background: #ffffff; border-top: 1px solid #e7e5df; scroll-margin-top: 60px">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(64px, 9vw, 104px) 24px">
+            <p class="kicker">Finn oss</p>
+            <h2 class="h2">Ta kontakt</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(32px, 5vw, 56px)">
+                <div data-reveal="1">
+                    <p style="margin: 0 0 16px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600">
+                        <span data-status-dot style="width: 8px; height: 8px; border-radius: 999px; background: #8a8f98; flex-shrink: 0"></span><span data-status-tekst>Stengt</span>
+                    </p>
+                    <h3 style="margin: 0 0 12px; font-size: 18px; font-weight: 700">&Aring;pningstider</h3>
+                    <div style="display: flex; flex-direction: column">
+                        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e7e5df"><span style="font-size: 16px; color: #454b54">Mandag&ndash;fredag</span><span style="font-size: 16px; font-weight: 600">08.00&ndash;16.00</span></div>
+                        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e7e5df"><span style="font-size: 16px; color: #454b54">L&oslash;rdag&ndash;s&oslash;ndag</span><span style="font-size: 16px; font-weight: 600">Stengt</span></div>
+                    </div>
+                    <h3 style="margin: 28px 0 8px; font-size: 18px; font-weight: 700">Bes&oslash;ksadresse</h3>
+                    <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #454b54">Bolli Motor AS<br>&Oslash;rjavikvegen 2, 6493 Lyngstad</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+                        <a href="tel:+4771295872" class="btn-pille">712 95 872</a>
+                        <a href="tel:+4795729141" class="btn-pille">957 29 141</a>
+                        <a href="mailto:post@bollimotor.no" class="btn-pille">Send e-post</a>
+                    </div>
+                </div>
+                <div data-reveal="1" style="width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #e7e5df">
+                    <iframe src="https://maps.google.com/maps?q=Bolli+Motor+AS%2C+%C3%98rjavikvegen+2%2C+6493+Lyngstad&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Kart til verkstedet" loading="lazy" style="display: block; width: 100%; height: 100%; border: 0"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ============ BUNN-CTA OG FOOTER ============ -->
+    <section style="background: #16181c; color: #f4f3ef">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(72px, 10vw, 120px) 24px clamp(32px, 5vw, 48px)">
+            <h2 style="margin: 0 0 16px; font-size: clamp(32px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; max-width: 18ch; text-wrap: pretty">Moderne mekanikk. Gammeldagse verdier.</h2>
+            <p style="margin: 0 0 28px; font-size: 17px; line-height: 1.6; color: #b9bdc4; max-width: 50ch">Bestill time p&aring; nett, eller ring oss om du heller vil ta det muntlig.</p>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: clamp(56px, 8vw, 88px)">
+                <a href="/booking" target="_blank" rel="noopener" class="btn-lys">Book service</a>
+                <a href="tel:+4771295872" class="btn-footer-tel">712 95 872</a>
+            </div>
+            <div style="border-top: 1px solid #33363c; padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+                <p style="margin: 0; font-size: 14px; color: #8a8f98"><span style="font-weight: 700; color: #f4f3ef">Bolli Motor AS</span> &middot; &Oslash;rjavikvegen 2, 6493 Lyngstad</p>
+                <div style="display: flex; align-items: center; gap: 16px">
+                    <a href="https://www.facebook.com/profile.php?id=100054575164415" target="_blank" rel="noopener" aria-label="Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: #8a8f98; transition: color 0.2s ease" onmouseover="this.style.color='#f4f3ef'" onmouseout="this.style.color='#8a8f98'">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"></path></svg>
+                    </a>
+                    <a href="https://www.instagram.com/knut.bolli/" target="_blank" rel="noopener" aria-label="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: #8a8f98; transition: color 0.2s ease" onmouseover="this.style.color='#f4f3ef'" onmouseout="this.style.color='#8a8f98'">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+                    </a>
+                    <p style="margin: 0; font-size: 14px; color: #8a8f98">&copy; <span id="aar">2026</span> Bolli Motor &middot; Laget av <a href="https://verkstedpakken.no" target="_blank" rel="noopener" style="color: #b9bdc4">Verkstedpakken</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- ============ SCRIPTS ============ -->
     <script>
-        // Scroll progress bar + header
-        const header = document.getElementById('header');
-        const scrollProgress = document.getElementById('scrollProgress');
-        window.addEventListener('scroll', () => {
-            header.classList.toggle('header-scrolled', window.scrollY > 50);
-            const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
-            scrollProgress.style.transform = `scaleX(${scrolled})`;
-        }, { passive: true });
+        // Årstall
+        document.getElementById('aar').textContent = new Date().getFullYear();
 
-        // Mobile menu
-        const menuBtn = document.getElementById('menuBtn');
-        const closeMenuBtn = document.getElementById('closeMenuBtn');
-        const mobileNav = document.getElementById('mobileNav');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        menuBtn.addEventListener('click', () => mobileNav.classList.add('open'));
-        closeMenuBtn.addEventListener('click', () => mobileNav.classList.remove('open'));
-        mobileLinks.forEach(link => link.addEventListener('click', () => mobileNav.classList.remove('open')));
-
-        // Scroll reveal
-        const revealElements = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('visible');
+        // Åpent/stengt-status (man–fre 08–16)
+        (function () {
+            const now = new Date(), dag = now.getDay(), t = now.getHours() + now.getMinutes() / 60;
+            const tider = { 1: [8, 16], 2: [8, 16], 3: [8, 16], 4: [8, 16], 5: [8, 16] };
+            const erApen = tider[dag] && t >= tider[dag][0] && t < tider[dag][1];
+            document.querySelectorAll('[data-status-dot]').forEach(el => {
+                el.style.background = erApen ? '#0f8a4d' : '#8a8f98';
+                el.style.animation = erApen ? 'pulsDot 2.2s ease-out infinite' : 'none';
             });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-        revealElements.forEach(el => observer.observe(el));
+            document.querySelectorAll('[data-status-tekst]').forEach(el => { el.textContent = erApen ? 'Åpent' : 'Stengt'; });
+        })();
 
-        // Smooth counter animation for Google rating
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = parseFloat(el.dataset.count);
-                    let current = 0;
-                    const step = target / 40;
-                    const timer = setInterval(() => {
-                        current += step;
-                        if (current >= target) { current = target; clearInterval(timer); }
-                        el.textContent = current.toFixed(1).replace('.', ',');
-                    }, 30);
-                    counterObserver.unobserve(el);
-                }
+        // Mobilmeny
+        (function () {
+            const btn = document.getElementById('menyBtn');
+            const meny = document.getElementById('mobilMeny');
+            const bakteppe = document.getElementById('menyBakteppe');
+            const burger = document.getElementById('burgerIkon');
+            const lukk = document.getElementById('lukkIkon');
+            let apen = false;
+            const sett = (v) => {
+                apen = v;
+                meny.style.display = v ? 'block' : 'none';
+                bakteppe.style.display = v ? 'block' : 'none';
+                burger.style.display = v ? 'none' : 'block';
+                lukk.style.display = v ? 'block' : 'none';
+                btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+            };
+            btn.addEventListener('click', () => sett(!apen));
+            bakteppe.addEventListener('click', () => sett(false));
+            meny.querySelectorAll('.meny-lenke, a[href^="tel:"]').forEach(a => a.addEventListener('click', () => sett(false)));
+        })();
+
+        // Roterende ord i hero
+        (function () {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const ord = ['personbil', 'tungtransport', 'landbruk', 'anlegg', 'EU-kontroll'];
+            const el = document.getElementById('rotOrd');
+            let i = 0;
+            setInterval(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-8px)';
+                setTimeout(() => {
+                    i = (i + 1) % ord.length;
+                    el.textContent = ord[i];
+                    el.style.transition = 'none';
+                    el.style.transform = 'translateY(8px)';
+                    requestAnimationFrame(() => {
+                        el.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+                        el.style.opacity = '1';
+                        el.style.transform = 'none';
+                    });
+                }, 350);
+            }, 2600);
+        })();
+
+        // Scroll-reveal
+        (function () {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const els = [...document.querySelectorAll('[data-reveal]')];
+            els.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(18px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)';
             });
-        }, { threshold: 0.5 });
-        document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (!en.isIntersecting) return;
+                    const el = en.target;
+                    const grp = [...el.parentElement.children].filter(c => c.hasAttribute('data-reveal'));
+                    const d = Math.max(0, grp.indexOf(el)) * 80;
+                    el.style.transitionDelay = d + 'ms';
+                    el.style.opacity = '1';
+                    el.style.transform = 'none';
+                    io.unobserve(el);
+                    setTimeout(() => { el.style.transition = ''; el.style.transitionDelay = ''; el.style.transform = ''; el.style.opacity = ''; }, d + 800);
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+            els.forEach(el => io.observe(el));
+        })();
+
+        // Steg-progresjon ved scroll
+        (function () {
+            const sec = document.querySelector('[data-steg-sec]');
+            const bar = document.querySelector('[data-steg-fill]');
+            const segs = [...document.querySelectorAll('[data-steg-seg]')];
+            const stepEls = [...document.querySelectorAll('[data-steg-item]')];
+            if (!sec || !stepEls.length) return;
+            stepEls.forEach(el => { el.style.transition = 'opacity 0.5s ease, transform 0.5s ease'; });
+            const updSteg = () => {
+                const r = sec.getBoundingClientRect(), vh = window.innerHeight;
+                const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height * 0.75 + vh * 0.25)));
+                if (bar) bar.style.width = (p * 100) + '%';
+                stepEls.forEach((el, i) => {
+                    const s = Math.min(1, Math.max(0, p * stepEls.length - i));
+                    if (segs[i]) segs[i].style.height = (s * 100) + '%';
+                    const on = s > 0.08;
+                    el.style.opacity = on ? '1' : '0.3';
+                    el.style.transform = on ? 'none' : 'translateY(10px)';
+                    const dot = el.querySelector('[data-steg-dot]');
+                    if (dot) {
+                        dot.style.background = on ? '#163a63' : '#fbfaf7';
+                        dot.style.borderColor = on ? '#163a63' : '#e7e5df';
+                    }
+                });
+            };
+            window.addEventListener('scroll', updSteg, { passive: true });
+            updSteg();
+        })();
     </script>
 
 </body>
