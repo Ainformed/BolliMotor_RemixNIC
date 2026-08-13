@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolli Motor | Moderne Mekanikk. Gammeldagse Verdier.</title>
+    <meta name="description" content="Profesjonell reparasjon av bil og tungtransport p&aring; landet. Moderne diagnostikk, &aelig;rlig service og p&aring;litelig h&aring;ndverk.">
+
+    <link rel="canonical" href="https://bollimotor.no/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/bollimotor-logo.png">
+    <link rel="apple-touch-icon" href="images/bollimotor-logo.png">
+
+    <!-- Open Graph / Facebook / iMessage / Slack -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bollimotor.no/">
+    <meta property="og:title" content="Bolli Motor | Moderne Mekanikk. Gammeldagse Verdier.">
+    <meta property="og:description" content="Familieverksted p&aring; Lyngstad siden 1988. Personbil, tungbil, anlegg og landbruk.">
+    <meta property="og:image" content="https://bollimotor.no/images/bollimotor-logo.png">
+    <meta property="og:image:width" content="2000">
+    <meta property="og:image:height" content="2000">
+    <meta property="og:site_name" content="Bolli Motor">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bolli Motor | Moderne Mekanikk. Gammeldagse Verdier.">
+    <meta name="twitter:description" content="Familieverksted p&aring; Lyngstad siden 1988. Personbil, tungbil, anlegg og landbruk.">
+    <meta name="twitter:image" content="https://bollimotor.no/images/bollimotor-logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: #fbfaf7; color: #16181c; font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+        a { color: #163a63; }
+        a:hover { color: #0f2a4a; }
+        ::selection { background: #dbe4f0; }
+
+        @keyframes pulsDot { 0% { box-shadow: 0 0 0 0 rgba(15,138,77,0.4); } 70% { box-shadow: 0 0 0 7px rgba(15,138,77,0); } 100% { box-shadow: 0 0 0 0 rgba(15,138,77,0); } }
+
+        /* Toppmeny */
+        .topbar { position: sticky; top: 0; z-index: 50; background: rgba(251,250,247,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e7e5df; }
+        .topbar-inner { max-width: min(1720px, 94vw); margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .logo-link { text-decoration: none; color: #16181c; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .navlink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #16181c; text-decoration: none; font-weight: 500; font-size: 15px; }
+        .navlink:hover { color: #163a63; }
+        .ikonknapp { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #16181c; text-decoration: none; transition: color 0.2s ease; }
+        .ikonknapp:hover { color: #163a63; }
+        .burger { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; cursor: pointer; color: #16181c; background: none; border: 0; padding: 0; transition: color 0.2s ease; }
+        .burger:hover { color: #163a63; }
+
+        /* Mobilmeny */
+        .meny-bakteppe { position: fixed; inset: 60px 0 0 0; background: rgba(12,14,16,0.35); z-index: 48; }
+        .mobilmeny { position: fixed; top: 60px; left: 0; right: 0; background: #fbfaf7; border-bottom: 1px solid #e7e5df; z-index: 49; box-shadow: 0 16px 40px rgba(12,14,16,0.12); }
+        .mobilmeny-inner { max-width: min(1720px, 94vw); margin: 0 auto; padding: 8px 20px 16px; display: flex; flex-direction: column; }
+        .mobilmeny a { display: flex; align-items: center; min-height: 52px; padding: 0 4px; color: #16181c; text-decoration: none; font-weight: 600; font-size: 18px; border-bottom: 1px solid #e7e5df; }
+        .mobilmeny a:last-child { border-bottom: 0; }
+        .mobilmeny a:hover { color: #163a63; }
+
+        /* Knapper */
+        .btn-dark { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 26px; border-radius: 999px; background: #16181c; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 15px; transition: background-color 0.2s ease; }
+        .btn-dark:hover { background: #33363c; color: #ffffff; }
+        .btn-omriss { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 26px; border-radius: 999px; border: 1px solid #d9d6cf; color: #16181c; text-decoration: none; font-weight: 500; font-size: 15px; transition: background-color 0.2s ease; }
+        .btn-omriss:hover { background: #f0efe9; color: #16181c; }
+        .btn-pille { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #efede7; color: #16181c; text-decoration: none; font-weight: 500; font-size: 14px; transition: background-color 0.2s ease; }
+        .btn-pille:hover { background: #e3e0d8; color: #16181c; }
+        .btn-lys { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 26px; border-radius: 999px; background: #f4f3ef; color: #16181c; text-decoration: none; font-weight: 500; font-size: 15px; transition: background-color 0.2s ease; }
+        .btn-lys:hover { background: #ffffff; color: #16181c; }
+        .btn-footer-tel { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid #4a4e55; color: #f4f3ef; text-decoration: none; font-weight: 500; font-size: 15px; transition: border-color 0.2s ease; }
+        .btn-footer-tel:hover { border-color: #f4f3ef; color: #f4f3ef; }
+
+        /* Seksjonsoverskrifter */
+        .kicker { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #163a63; }
+        .h2 { margin: 0 0 40px; font-size: clamp(28px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; max-width: 20ch; }
+
+        /* Tjenestekort */
+        .tjenestekort { background: #ffffff; border: 1px solid #e7e5df; padding: 28px; display: flex; flex-direction: column; gap: 10px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .tjenestekort:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(22,24,28,0.09); }
+
+        /* Omtalekort */
+        .omtalekort { background: #ffffff; border: 1px solid #e7e5df; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+
+        @media (min-width: 820px) { [data-mobile-only] { display: none !important; } }
+        @media (max-width: 819.98px) {
+            [data-desktop-only] { display: none !important; }
+            [data-steg-grid] { gap: 0 !important; grid-template-columns: 1fr !important; }
+            [data-steg-item] { padding-top: 0 !important; padding-left: 30px !important; padding-bottom: 30px !important; }
+            [data-steg-item] [data-steg-dot] { top: 4px !important; }
+            [data-steg-item]:last-child [data-steg-rail] { display: none !important; }
+            [data-hero-grid] { padding-top: 20px !important; gap: 28px !important; }
+            [data-hero-bilde] { order: -1; }
+            [data-hero-tekst] { display: flex; flex-direction: column; }
+            [data-hero-status] { order: 1; }
+            [data-hero-tagline] { font-size: clamp(13px, 4.2vw, 18px) !important; white-space: nowrap; }
+            [data-hero-ingress] { order: 2; margin: 20px 0 0 !important; font-size: 15px !important; line-height: 1.55 !important; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ TOPPMENY ============ -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div style="display: flex; align-items: center; gap: 6px; min-width: 0">
+                <button data-mobile-only="1" class="burger" id="menyBtn" aria-label="Meny" aria-expanded="false">
+                    <svg id="burgerIkon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                    <svg id="lukkIkon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display: none"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                </button>
+                <a href="#topp" class="logo-link">Bolli Motor AS</a>
+            </div>
+            <nav data-desktop-only="1" style="display: flex; align-items: center; justify-content: center; gap: 4px; flex: 1">
+                <a href="#tjenester" class="navlink">Tjenester</a>
+                <a href="om-oss.html" class="navlink">Om oss</a>
+                <a href="#omtaler" class="navlink">Omtaler</a>
+                <a href="#kontakt" class="navlink">Kontakt</a>
+            </nav>
+            <nav style="display: flex; align-items: center; gap: 8px; flex-shrink: 0">
+                <a href="tel:+4771295872" class="ikonknapp" aria-label="Ring oss" title="Ring 712 95 872">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>
+                </a>
+                <a href="/min-garasje" target="_blank" rel="noopener" class="ikonknapp" aria-label="Min Garasje" title="Min Garasje">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.5-3.3 4.3-5 7.5-5s6 1.7 7.5 5"></path></svg>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobilmeny -->
+    <div id="menyBakteppe" class="meny-bakteppe" style="display: none"></div>
+    <nav id="mobilMeny" class="mobilmeny" style="display: none">
+        <div class="mobilmeny-inner">
+            <a href="#tjenester" class="meny-lenke">Tjenester</a>
+            <a href="om-oss.html">Om oss</a>
+            <a href="#omtaler" class="meny-lenke">Omtaler</a>
+            <a href="#kontakt" class="meny-lenke">Kontakt</a>
+        </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section id="topp" style="background: #fbfaf7">
+        <div data-hero-grid="1" style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(40px, 6vw, 72px) 24px clamp(48px, 7vw, 88px); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(32px, 5vw, 56px); align-items: center">
+            <div data-hero-tekst="1">
+                <h1 style="margin: 0 0 18px; font-size: clamp(34px, 6vw, 54px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 700; max-width: 15ch; text-wrap: pretty">Ditt verksted for <span id="rotOrd" style="color: #163a63; display: inline-block; transition: opacity 0.35s ease, transform 0.35s ease">personbil</span></h1>
+                <p data-hero-tagline="1" style="margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: #5c6470; font-weight: 500; letter-spacing: 0.01em">Moderne mekanikk. Gammeldagse verdier.</p>
+                <p data-hero-ingress="1" style="margin: 0 0 28px; font-size: 17px; line-height: 1.6; color: #454b54; max-width: 48ch; text-wrap: pretty">Bestill time og deler gjennom v&aring;r bookingportal &mdash; f&oslash;lg status p&aring; jobben, historikk og dine biler inne i Min Garasje.</p>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+                    <a href="/booking" target="_blank" rel="noopener" class="btn-dark">Book service</a>
+                    <a href="/deler" target="_blank" rel="noopener" class="btn-omriss">Deleforesp&oslash;rsel</a>
+                </div>
+                <div data-hero-status="1" style="display: flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 14px; color: #5c6470">
+                    <span data-status-dot style="width: 8px; height: 8px; border-radius: 999px; background: #8a8f98; flex-shrink: 0"></span><span data-status-tekst>Stengt</span>
+                </div>
+            </div>
+            <div data-hero-bilde="1" style="position: relative">
+                <div style="width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: #e7e5df">
+                    <img src="images/workshop-exterior.jpg" alt="Bolli Motor verksted" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover">
+                </div>
+                <div style="position: absolute; left: 16px; bottom: -22px; background: #ffffff; border: 1px solid #e7e5df; border-radius: 12px; box-shadow: 0 10px 30px rgba(22,24,28,0.12); padding: 12px 16px; display: flex; align-items: center; gap: 11px">
+                    <svg width="22" height="22" viewBox="0 0 48 48" style="flex-shrink: 0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 2px">
+                            <span style="font-size: 15px; font-weight: 700; line-height: 1">4,9</span>
+                            <div style="display: flex; gap: 1px">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                            </div>
+                        </div>
+                        <p style="margin: 0; font-size: 12px; color: #5c6470; white-space: nowrap">43 omtaler p&aring; Google</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TJENESTER ============ -->
+    <section id="tjenester" style="background: #f4f3ef; scroll-margin-top: 60px">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(64px, 9vw, 104px) 24px">
+            <p class="kicker">Alt under ett tak</p>
+            <h2 class="h2" style="margin-bottom: 16px">V&aring;re tjenester</h2>
+            <p style="margin: 0 0 40px; font-size: 17px; line-height: 1.6; color: #454b54; max-width: 56ch">Vi arbeider med alt av mekanisk arbeid p&aring; ulike typer kj&oslash;ret&oslash;y og maskiner. Usikker p&aring; hva du trenger? Ring oss, s&aring; finner vi ut av det sammen.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+                <div data-reveal="1" class="tjenestekort">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15.5h15M5.5 15.5l1.6-5.2A3 3 0 0 1 10 8.2h4a3 3 0 0 1 2.9 2.1l1.6 5.2"></path><path d="M4.5 15.5v3h2.6v-3M19.5 15.5v3h-2.6v-3"></path><circle cx="8" cy="12.6" r="0.7" fill="#163a63"></circle><circle cx="16" cy="12.6" r="0.7" fill="#163a63"></circle></svg>
+                    <h3 style="margin: 6px 0 0; font-size: 19px; font-weight: 700">Personbil og varebil</h3>
+                    <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.55; color: #5c6470">Alle merker. Fra EU-kontroll og service til feils&oslash;king og dekkskift &mdash; vi tar vare p&aring; bilen din.</p>
+                    <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.5; color: #454b54">
+                        <li>EU-kontroll</li>
+                        <li>Service og vedlikehold</li>
+                        <li>Feils&oslash;king og diagnose</li>
+                        <li>Dekk-tjenester</li>
+                    </ul>
+                </div>
+                <div data-reveal="1" class="tjenestekort">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16.5V7.5h10v9M12.5 10.5h4l3 3v3"></path><path d="M2.5 16.5h1.4M9.6 16.5h3.4M18.6 16.5h1.4"></path><circle cx="6.2" cy="17.4" r="1.8"></circle><circle cx="16.4" cy="17.4" r="1.8"></circle></svg>
+                    <h3 style="margin: 6px 0 0; font-size: 19px; font-weight: 700">Tungbil</h3>
+                    <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.55; color: #5c6470">Eneste tungbilverksted i omr&aring;det.</p>
+                    <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.5; color: #454b54">
+                        <li>EU-kontroll</li>
+                        <li>Service og vedlikehold</li>
+                        <li>Feils&oslash;king og reparasjon</li>
+                        <li>Hydraulikkverksted</li>
+                        <li>Sveising</li>
+                    </ul>
+                </div>
+                <div data-reveal="1" class="tjenestekort">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="16.5" r="4"></circle><circle cx="17.6" cy="17.5" r="2.6"></circle><path d="M4.5 12.5V8.5h4.2l1.8 4M10.5 12.5h6.6v2.4"></path></svg>
+                    <h3 style="margin: 6px 0 0; font-size: 19px; font-weight: 700">Anlegg og landbruk</h3>
+                    <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.55; color: #5c6470">Sertifisert for anleggsmaskiner.</p>
+                    <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.5; color: #454b54">
+                        <li>Service og reparasjon</li>
+                        <li>Vedlikehold</li>
+                        <li>Hydraulikkverksted</li>
+                        <li>Sveising</li>
+                        <li>Utrykning ved behov &mdash; vi kommer til deg</li>
+                    </ul>
+                </div>
+                <div data-reveal="1" class="tjenestekort">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="16.5" r="3.2"></circle><circle cx="19" cy="16.5" r="3.2"></circle><path d="M5 16.5l4-5h5l-3.4 5M9 11.5L7.6 8.5h-2M14 11.5l2.6 3.4M13.4 8.5h3.2"></path></svg>
+                    <h3 style="margin: 6px 0 0; font-size: 19px; font-weight: 700">MC og moped</h3>
+                    <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.55; color: #5c6470">Klar til sesongen.</p>
+                    <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.5; color: #454b54">
+                        <li>Service og vedlikehold</li>
+                        <li>Feils&oslash;king og reparasjon</li>
+                        <li>Klargj&oslash;ring for sesong</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SLIK FUNGERER DET ============ -->
+    <section data-steg-sec="1" style="background: #fbfaf7">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(64px, 9vw, 104px) 24px">
+            <p class="kicker">Slik fungerer det</p>
+            <h2 class="h2">Enkelt med Min Garasje</h2>
+            <div style="position: relative">
+                <div data-desktop-only="1" style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #e7e5df"></div>
+                <div data-steg-fill="1" data-desktop-only="1" style="position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: #163a63"></div>
+                <div data-steg-grid="1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+                    <div data-steg-item="1" style="position: relative; padding-top: 20px">
+                        <div data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; bottom: 0; width: 2px; background: #e7e5df"></div>
+                        <div data-steg-seg="1" data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; width: 2px; height: 100%; background: #163a63"></div>
+                        <span data-steg-dot="1" style="position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 999px; box-sizing: border-box; background: #fbfaf7; border: 2px solid #e7e5df; transition: background-color 0.4s ease, border-color 0.4s ease"></span>
+                        <p style="margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #163a63">Steg 1</p>
+                        <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Bestill online</h3>
+                        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c6470">Bestill time og deler online &mdash; det tar under ett minutt.</p>
+                    </div>
+                    <div data-steg-item="1" style="position: relative; padding-top: 20px">
+                        <div data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; bottom: 0; width: 2px; background: #e7e5df"></div>
+                        <div data-steg-seg="1" data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; width: 2px; height: 100%; background: #163a63"></div>
+                        <span data-steg-dot="1" style="position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 999px; box-sizing: border-box; background: #fbfaf7; border: 2px solid #e7e5df; transition: background-color 0.4s ease, border-color 0.4s ease"></span>
+                        <p style="margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #163a63">Steg 2</p>
+                        <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Vi bekrefter</h3>
+                        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c6470">Vi bekrefter ordren din med tidspunkt og pris.</p>
+                    </div>
+                    <div data-steg-item="1" style="position: relative; padding-top: 20px">
+                        <div data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; bottom: 0; width: 2px; background: #e7e5df"></div>
+                        <div data-steg-seg="1" data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; width: 2px; height: 100%; background: #163a63"></div>
+                        <span data-steg-dot="1" style="position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 999px; box-sizing: border-box; background: #fbfaf7; border: 2px solid #e7e5df; transition: background-color 0.4s ease, border-color 0.4s ease"></span>
+                        <p style="margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #163a63">Steg 3</p>
+                        <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">F&oslash;lg jobben live</h3>
+                        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c6470">F&oslash;lg status underveis i Min Garasje.</p>
+                    </div>
+                    <div data-steg-item="1" style="position: relative; padding-top: 20px">
+                        <div data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; bottom: 0; width: 2px; background: #e7e5df"></div>
+                        <div data-steg-seg="1" data-steg-rail="1" data-mobile-only="1" style="position: absolute; top: 4px; left: 5px; width: 2px; height: 100%; background: #163a63"></div>
+                        <span data-steg-dot="1" style="position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 999px; box-sizing: border-box; background: #fbfaf7; border: 2px solid #e7e5df; transition: background-color 0.4s ease, border-color 0.4s ease"></span>
+                        <p style="margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #163a63">Steg 4</p>
+                        <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Hent og betal</h3>
+                        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c6470">Historikk p&aring; hva som er gjort lagres i Min Garasje.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ OMTALER ============ -->
+    <section id="omtaler" style="background: #f4f3ef; scroll-margin-top: 60px">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(64px, 9vw, 104px) 24px">
+            <p class="kicker">4,9 av 5 &middot; 43 anmeldelser</p>
+            <h2 class="h2">Hva kundene sier</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+                <div data-reveal="1" class="omtalekort">
+                    <div style="display: flex; align-items: center; gap: 12px">
+                        <span style="width: 38px; height: 38px; border-radius: 999px; background: #163a63; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex-shrink: 0">EH</span>
+                        <div style="flex: 1; min-width: 0">
+                            <p style="margin: 0; font-weight: 600; font-size: 15px">Evelyn Hansen</p>
+                            <p style="margin: 0; font-size: 13px; color: #5c6470">for ett &aring;r siden</p>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink: 0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+                    </div>
+                    <div style="display: flex; gap: 2px">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                    </div>
+                    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #16181c">&laquo;Effektive. Trivelige folk. Gode priser. Veldig service vennlige.&raquo;</p>
+                </div>
+                <div data-reveal="1" class="omtalekort">
+                    <div style="display: flex; align-items: center; gap: 12px">
+                        <span style="width: 38px; height: 38px; border-radius: 999px; background: #0f8a4d; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex-shrink: 0">JA</span>
+                        <div style="flex: 1; min-width: 0">
+                            <p style="margin: 0; font-weight: 600; font-size: 15px">Jarle Bertin Aalberg</p>
+                            <p style="margin: 0; font-size: 13px; color: #5c6470">for 7 &aring;r siden</p>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink: 0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+                    </div>
+                    <div style="display: flex; gap: 2px">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                    </div>
+                    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #16181c">&laquo;God service og hyggelige folk som utf&oslash;rer godt arbeid.&raquo;</p>
+                </div>
+                <div data-reveal="1" class="omtalekort">
+                    <div style="display: flex; align-items: center; gap: 12px">
+                        <span style="width: 38px; height: 38px; border-radius: 999px; background: #8a5a2e; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex-shrink: 0">GS</span>
+                        <div style="flex: 1; min-width: 0">
+                            <p style="margin: 0; font-weight: 600; font-size: 15px">Geir Arne Sellevik</p>
+                            <p style="margin: 0; font-size: 13px; color: #5c6470">for 3 &aring;r siden</p>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink: 0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+                    </div>
+                    <div style="display: flex; gap: 2px">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                    </div>
+                    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #16181c">&laquo;Ett bra verksted &aring; god service. Anbefales.&raquo;</p>
+                </div>
+                <div data-reveal="1" class="omtalekort">
+                    <div style="display: flex; align-items: center; gap: 12px">
+                        <span style="width: 38px; height: 38px; border-radius: 999px; background: #454b54; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex-shrink: 0">OH</span>
+                        <div style="flex: 1; min-width: 0">
+                            <p style="margin: 0; font-weight: 600; font-size: 15px">Odd Eirik Hegge</p>
+                            <p style="margin: 0; font-size: 13px; color: #5c6470">for 7 &aring;r siden</p>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink: 0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+                    </div>
+                    <div style="display: flex; gap: 2px">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbc04"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"></path></svg>
+                    </div>
+                    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #16181c">&laquo;God service. Trivelige og dyktige fagfolk som jobber der.&raquo;</p>
+                </div>
+            </div>
+            <p style="margin: 24px 0 0"><a href="https://www.google.com/maps/search/?api=1&query=Bolli+Motor+AS" target="_blank" rel="noopener" style="font-weight: 600; font-size: 15px">Se alle 43 anmeldelser p&aring; Google &rarr;</a></p>
+        </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section id="kontakt" style="background: #ffffff; border-top: 1px solid #e7e5df; scroll-margin-top: 60px">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(64px, 9vw, 104px) 24px">
+            <p class="kicker">Finn oss</p>
+            <h2 class="h2">Ta kontakt</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(32px, 5vw, 56px)">
+                <div data-reveal="1">
+                    <p style="margin: 0 0 16px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600">
+                        <span data-status-dot style="width: 8px; height: 8px; border-radius: 999px; background: #8a8f98; flex-shrink: 0"></span><span data-status-tekst>Stengt</span>
+                    </p>
+                    <h3 style="margin: 0 0 12px; font-size: 18px; font-weight: 700">&Aring;pningstider</h3>
+                    <div style="display: flex; flex-direction: column">
+                        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e7e5df"><span style="font-size: 16px; color: #454b54">Mandag&ndash;fredag</span><span style="font-size: 16px; font-weight: 600">08.00&ndash;16.00</span></div>
+                        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e7e5df"><span style="font-size: 16px; color: #454b54">L&oslash;rdag&ndash;s&oslash;ndag</span><span style="font-size: 16px; font-weight: 600">Stengt</span></div>
+                    </div>
+                    <h3 style="margin: 28px 0 8px; font-size: 18px; font-weight: 700">Bes&oslash;ksadresse</h3>
+                    <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #454b54">Bolli Motor AS<br>&Oslash;rjavikvegen 2, 6493 Lyngstad</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+                        <a href="tel:+4771295872" class="btn-pille">712 95 872</a>
+                        <a href="tel:+4795729141" class="btn-pille">957 29 141</a>
+                        <a href="mailto:post@bollimotor.no" class="btn-pille">Send e-post</a>
+                    </div>
+                </div>
+                <div data-reveal="1" style="width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #e7e5df">
+                    <iframe src="https://maps.google.com/maps?q=Bolli+Motor+AS%2C+%C3%98rjavikvegen+2%2C+6493+Lyngstad&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Kart til verkstedet" loading="lazy" style="display: block; width: 100%; height: 100%; border: 0"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BUNN-CTA OG FOOTER ============ -->
+    <section style="background: #16181c; color: #f4f3ef">
+        <div style="max-width: min(1720px, 94vw); margin: 0 auto; padding: clamp(72px, 10vw, 120px) 24px clamp(32px, 5vw, 48px)">
+            <h2 style="margin: 0 0 16px; font-size: clamp(32px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; max-width: 18ch; text-wrap: pretty">Moderne mekanikk. Gammeldagse verdier.</h2>
+            <p style="margin: 0 0 28px; font-size: 17px; line-height: 1.6; color: #b9bdc4; max-width: 50ch">Bestill time p&aring; nett, eller ring oss om du heller vil ta det muntlig.</p>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: clamp(56px, 8vw, 88px)">
+                <a href="/booking" target="_blank" rel="noopener" class="btn-lys">Book service</a>
+                <a href="tel:+4771295872" class="btn-footer-tel">712 95 872</a>
+            </div>
+            <div style="border-top: 1px solid #33363c; padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+                <p style="margin: 0; font-size: 14px; color: #8a8f98"><span style="font-weight: 700; color: #f4f3ef">Bolli Motor AS</span> &middot; &Oslash;rjavikvegen 2, 6493 Lyngstad</p>
+                <div style="display: flex; align-items: center; gap: 16px">
+                    <a href="https://www.facebook.com/profile.php?id=100054575164415" target="_blank" rel="noopener" aria-label="Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: #8a8f98; transition: color 0.2s ease" onmouseover="this.style.color='#f4f3ef'" onmouseout="this.style.color='#8a8f98'">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"></path></svg>
+                    </a>
+                    <a href="https://www.instagram.com/knut.bolli/" target="_blank" rel="noopener" aria-label="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: #8a8f98; transition: color 0.2s ease" onmouseover="this.style.color='#f4f3ef'" onmouseout="this.style.color='#8a8f98'">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+                    </a>
+                    <p style="margin: 0; font-size: 14px; color: #8a8f98">&copy; <span id="aar">2026</span> Bolli Motor &middot; Laget av <a href="https://verkstedpakken.no" target="_blank" rel="noopener" style="color: #b9bdc4">Verkstedpakken</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script>
+        // Årstall
+        document.getElementById('aar').textContent = new Date().getFullYear();
+
+        // Åpent/stengt-status (man–fre 08–16)
+        (function () {
+            const now = new Date(), dag = now.getDay(), t = now.getHours() + now.getMinutes() / 60;
+            const tider = { 1: [8, 16], 2: [8, 16], 3: [8, 16], 4: [8, 16], 5: [8, 16] };
+            const erApen = tider[dag] && t >= tider[dag][0] && t < tider[dag][1];
+            document.querySelectorAll('[data-status-dot]').forEach(el => {
+                el.style.background = erApen ? '#0f8a4d' : '#8a8f98';
+                el.style.animation = erApen ? 'pulsDot 2.2s ease-out infinite' : 'none';
+            });
+            document.querySelectorAll('[data-status-tekst]').forEach(el => { el.textContent = erApen ? 'Åpent' : 'Stengt'; });
+        })();
+
+        // Mobilmeny
+        (function () {
+            const btn = document.getElementById('menyBtn');
+            const meny = document.getElementById('mobilMeny');
+            const bakteppe = document.getElementById('menyBakteppe');
+            const burger = document.getElementById('burgerIkon');
+            const lukk = document.getElementById('lukkIkon');
+            let apen = false;
+            const sett = (v) => {
+                apen = v;
+                meny.style.display = v ? 'block' : 'none';
+                bakteppe.style.display = v ? 'block' : 'none';
+                burger.style.display = v ? 'none' : 'block';
+                lukk.style.display = v ? 'block' : 'none';
+                btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+            };
+            btn.addEventListener('click', () => sett(!apen));
+            bakteppe.addEventListener('click', () => sett(false));
+            meny.querySelectorAll('.meny-lenke, a[href^="tel:"]').forEach(a => a.addEventListener('click', () => sett(false)));
+        })();
+
+        // Roterende ord i hero
+        (function () {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const ord = ['personbil', 'tungtransport', 'landbruk', 'anlegg', 'EU-kontroll'];
+            const el = document.getElementById('rotOrd');
+            let i = 0;
+            setInterval(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-8px)';
+                setTimeout(() => {
+                    i = (i + 1) % ord.length;
+                    el.textContent = ord[i];
+                    el.style.transition = 'none';
+                    el.style.transform = 'translateY(8px)';
+                    requestAnimationFrame(() => {
+                        el.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+                        el.style.opacity = '1';
+                        el.style.transform = 'none';
+                    });
+                }, 350);
+            }, 2600);
+        })();
+
+        // Scroll-reveal
+        (function () {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const els = [...document.querySelectorAll('[data-reveal]')];
+            els.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(18px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)';
+            });
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (!en.isIntersecting) return;
+                    const el = en.target;
+                    const grp = [...el.parentElement.children].filter(c => c.hasAttribute('data-reveal'));
+                    const d = Math.max(0, grp.indexOf(el)) * 80;
+                    el.style.transitionDelay = d + 'ms';
+                    el.style.opacity = '1';
+                    el.style.transform = 'none';
+                    io.unobserve(el);
+                    setTimeout(() => { el.style.transition = ''; el.style.transitionDelay = ''; el.style.transform = ''; el.style.opacity = ''; }, d + 800);
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+            els.forEach(el => io.observe(el));
+        })();
+
+        // Steg-progresjon ved scroll
+        (function () {
+            const sec = document.querySelector('[data-steg-sec]');
+            const bar = document.querySelector('[data-steg-fill]');
+            const segs = [...document.querySelectorAll('[data-steg-seg]')];
+            const stepEls = [...document.querySelectorAll('[data-steg-item]')];
+            if (!sec || !stepEls.length) return;
+            stepEls.forEach(el => { el.style.transition = 'opacity 0.5s ease, transform 0.5s ease'; });
+            const updSteg = () => {
+                const r = sec.getBoundingClientRect(), vh = window.innerHeight;
+                const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height * 0.75 + vh * 0.25)));
+                if (bar) bar.style.width = (p * 100) + '%';
+                stepEls.forEach((el, i) => {
+                    const s = Math.min(1, Math.max(0, p * stepEls.length - i));
+                    if (segs[i]) segs[i].style.height = (s * 100) + '%';
+                    const on = s > 0.08;
+                    el.style.opacity = on ? '1' : '0.3';
+                    el.style.transform = on ? 'none' : 'translateY(10px)';
+                    const dot = el.querySelector('[data-steg-dot]');
+                    if (dot) {
+                        dot.style.background = on ? '#163a63' : '#fbfaf7';
+                        dot.style.borderColor = on ? '#163a63' : '#e7e5df';
+                    }
+                });
+            };
+            window.addEventListener('scroll', updSteg, { passive: true });
+            updSteg();
+        })();
+    </script>
+
+</body>
+</html>
